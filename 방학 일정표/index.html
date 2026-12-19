@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방학 일정표</title>
+<meta name="claude:search" content="초등학생 두 아이의 겨울방학 일정표. 날짜를 고르면 두 아이의 그날 할 일이 체크리스트로 나오고, 요일별 주간 시간표, 큰아이 사회·과학 4주 계획(월 독서와 책별 개념 질문, 금 문제집, 주말 실습), 주차별 국어·사회·과학 책 질문지(답 쓰기), 자료·안내 탭(워크북·질문지·인쇄본·신문 안내 PDF 내려받기, 연산 연습장 링크, 동기부여와 모르는 문제 규칙), 주차별 국어 준비 독서(책, 읽으면서 할 활동, 독서록 질문)와 추천 출처가 정리되어 있다. 디딤돌, 리딩, 리스닝, 연산, 구구단, 한문, 문해력, 신문 스크랩, 세줄쓰기가 들어 있는 학습 계획표.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 배치: 머리말(기간·목표) → 탭(오늘 할 일 / 주간 시간표 / 사회·과학 4주 / 독서 목록) */
+:root{--paper:#f4f6f3;--card:#fff;--ink:#1d2a26;--soft:#56655f;--line:#d5ddd8;--green:#1f6b52;--green-bg:#e3efe9;--pencil:#f2c230;--pencil-bg:#fdf3cf;--blue:#2d5f8a;--blue-bg:#e2ecf5;--brown:#4a2e14;
+--display:"Gowun Dodum","Noto Sans KR",sans-serif;--body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#141a18;--card:#1c2421;--ink:#e6ece9;--soft:#a2b0aa;--line:#33403b;--green:#6fc7a5;--green-bg:#1f332b;--pencil:#e8bd3a;--pencil-bg:#3a3217;--blue:#8fbbe3;--blue-bg:#1d2a37;--brown:#c99a6a}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#141a18;--card:#1c2421;--ink:#e6ece9;--soft:#a2b0aa;--line:#33403b;--green:#6fc7a5;--green-bg:#1f332b;--pencil:#e8bd3a;--pencil-bg:#3a3217;--blue:#8fbbe3;--blue-bg:#1d2a37;--brown:#c99a6a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);word-break:keep-all}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.3;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--green-bg);border-bottom:1px solid var(--line)}
+header .wrap{padding-top:24px;display:flex;flex-direction:column;gap:12px}
+header h1{font-size:clamp(1.7rem,4.5vw,2.3rem)}
+.goals{display:flex;flex-wrap:wrap;gap:8px}
+.goals span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:.9rem}
+.goals b{color:var(--green)}
+.hdl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.hdl button{border:1px solid var(--green);background:var(--card);color:var(--green);border-radius:10px;font-weight:700;padding:7px 16px}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{border:1px solid var(--line);border-bottom:0;background:transparent;padding:9px 18px;border-radius:10px 10px 0 0;font-weight:500;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--paper);font-weight:700;color:var(--green)}
+.view{display:none;padding:18px 0 50px}.view.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 14px;font-weight:500;font-size:.93rem}
+.chips button[aria-pressed="true"]{background:var(--green);color:var(--card);border-color:var(--green);font-weight:700}
+.chips .t{font-size:.7rem;margin-left:4px;opacity:.85}
+.note{font-size:.88rem;color:var(--soft);margin:12px 2px 0}
+</style>
+<header><div class="wrap">
+<div><h1>방학 일정표</h1></div>
+<div class="goals"><span>방학 <b>2026.12.16 ~ 2027.1.17</b></span><span>오후 <b>1~3시</b> 음악학원</span><span>수아 한자 <b>6급</b> 따기</span><span>종이접기 급수</span><span>나단 <b>구구단</b> 외우기</span><span>한자 시험 제114회 <b>2월 13일(토)</b></span></div>
+<div class="hdl"><button type="button" id="dlHtml" hidden>일정표 HTML 내려받기</button><span id="dlHtmlMsg" class="dlmsg" aria-live="polite"></span></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+</div></header>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:660px){.cols{grid-template-columns:1fr}}
+.kid{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.kh{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--brown);color:#fff}
+.kh h2{font-size:1.35rem}.kh span{font-size:.85rem;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--line)}.bar i{display:block;height:100%;background:var(--green);transition:width .2s}
+.list{list-style:none;margin:0;padding:0}
+.it{border-bottom:1px solid var(--line)}.it:last-child{border-bottom:0}
+.it label{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 16px;cursor:pointer}
+.it .nm{font-weight:500}
+.it small{display:block;font-weight:400;font-size:.83rem;color:var(--soft)}
+.it input{width:1.35em;height:1.35em;accent-color:var(--green);margin:0}
+.it.ss{background:var(--blue-bg)}.it.ss .nm{color:var(--blue)}
+.it.bk{background:var(--pencil-bg)}
+.it.done .nm{text-decoration:line-through;opacity:.55}
+.dayhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:12px}
+.dayhead h2{font-size:1.4rem}
+.dayhead .hol{color:#b2472c;font-weight:700;font-size:.9rem}
+</style>
+<main class="wrap">
+<section class="view on" id="v-day" aria-label="오늘 할 일">
+<div class="chips" id="wkChips" role="group" aria-label="주 고르기"></div>
+<div class="chips" id="dChips" role="group" aria-label="날짜 고르기"></div>
+<div class="dayhead"><h2 id="dTitle"></h2><span class="hol" id="dHol"></span></div>
+<div class="cols" id="dCols"></div>
+<p class="note">파란 칸은 수아의 사회·과학, 노란 칸은 그 주 독서록 책입니다. 체크는 날짜별로 이 기기에 남습니다.</p>
+</section>
+
+<style>
+.tblw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:18px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.93rem;line-height:1.45;table-layout:fixed}
+#weekTables thead th:first-child{width:90px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:center;vertical-align:middle}
+th:last-child,td:last-child{border-right:0}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+thead th{background:var(--green-bg)}
+th.who{background:var(--brown);color:#fff;font:400 1.3rem var(--display);width:90px}
+td.ss{background:var(--blue-bg);color:var(--blue);font-weight:500}
+td.first{font-weight:500}
+th.bkh{background:var(--pencil-bg);font-weight:700;font-size:.9rem}th.bkh small{font-weight:400;color:var(--soft)}
+td.bkrow{background:var(--pencil-bg);text-align:left}
+td.bkrow span{display:inline-block;margin:2px 14px 2px 0;font-weight:500}
+td.bkrow em{font-style:normal;font-size:.78rem;color:var(--soft);margin-right:4px;font-weight:400}
+th.ssh{background:var(--blue-bg)!important}td.ssrow{background:var(--blue-bg)!important}td.ssrow span{display:block}
+td.bkrow p{margin:4px 0 0;font-size:.82rem;color:var(--soft)}
+</style>
+<section class="view" id="v-week" aria-label="주간 시간표">
+<div id="weekTables"></div>
+<p class="note">스프레드시트의 시간표에 수아의 사회·과학(월 독서·개념 질문, 금 문제집, 일 실습)을 파란 칸으로, 주마다 읽을 국어 책을 노란 줄로, 수아의 사회·과학 책을 파란 줄로 더했습니다.</p>
+</section>
+
+<style>
+.ws{display:flex;flex-direction:column;gap:16px}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.wk .wh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 16px;background:var(--green-bg)}
+.wk .wh h3{font-size:1.25rem}.wk .wh span{font-size:.85rem;color:var(--soft)}
+.wk .g{display:grid;grid-template-columns:92px 1fr 1fr}
+@media (max-width:640px){.wk .g{grid-template-columns:70px 1fr}.wk .g .so{grid-column:2}}
+.wk .g>div{padding:10px 14px;border-top:1px solid var(--line)}
+.wk .g .d{font-weight:700;font-family:var(--display);font-size:1.05rem}
+.wk .g .d small{display:block;font:400 .78rem var(--body);color:var(--soft)}
+.wk .lb{font-size:.76rem;font-weight:700}.sc .lb{color:var(--blue)}.so .lb{color:var(--green)}
+.wk .fri{background:var(--pencil-bg)}
+.bkl{list-style:none;margin:4px 0 0;padding:0}
+.bkl li{margin:0 0 5px}
+.tags{display:inline-flex;flex-wrap:wrap;gap:3px;margin-left:4px}
+.tags i{font-style:normal;font-size:.72rem;border:1px solid var(--line);border-radius:99px;padding:0 7px;color:var(--soft);background:var(--paper)}
+.opt{font-size:.8rem;color:var(--soft)}
+ol.qs{margin:4px 0 4px;padding-left:1.4em;font-size:.88rem}ol.qs li{margin:2px 0}ol.qs li.open{color:var(--soft);list-style-type:'＋ '}
+</style>
+<section class="view" id="v-ss" aria-label="사회·과학 4주">
+<p style="margin:0 0 14px">수아만 합니다. <b>월</b> 책 읽고 개념 질문에 답 쓰기(과학 20분, 사회 20분) · <b>금</b> 문제집 · <b>일</b> 실습. 12월 16~20일은 준비 주간입니다.</p><p style="margin:0 0 14px;font-size:.9rem;color:var(--soft)">책마다 질문이 3개씩 있습니다. 답은 책 문장을 베끼지 말고 자기 말로 쓰고, 찾은 쪽수를 함께 적습니다. 첫 번째로 읽는 책의 질문만 답하면 되고, 더 읽기 책은 시간이 남을 때 합니다. 질문은 주제에 맞춰 만든 것이라 책에 답이 없으면 다른 책이나 사전에서 찾게 하세요.</p>
+<div class="ws" id="ssWeeks"></div>
+</section>
+
+<style>
+.rl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:660px){.rl{grid-template-columns:1fr}}
+.rl .kid ol{margin:0;padding:12px 16px 12px 36px}
+.rl .kid li{margin-bottom:8px}
+.rl{grid-template-columns:1fr!important}
+.rt{overflow-x:auto}.rt table{min-width:680px;border:0}.rt th,.rt td{text-align:left;vertical-align:top}.rt tbody th{white-space:nowrap;font-weight:500;color:var(--soft)}.rt td small{display:block;color:var(--soft);font-size:.8rem}
+.rk{margin:0;padding:10px 16px;border-top:1px solid var(--line);font-size:.88rem;color:var(--soft)}
+.src{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:16px;font-size:.88rem;color:var(--soft)}
+.src b{color:var(--ink)}
+</style>
+<section class="view" id="v-read" aria-label="독서 목록">
+<p style="margin:0 0 14px">새 학년 1학기 국어 교과서에 실린 책 가운데 YES24 독서지도안이 있는 책만 골랐습니다. 한 주에 한 권(수아는 두 권을 나눠서)을 읽으면서 그 주의 국어 활동을 하고, 수요일 독서록에는 질문에 답을 씁니다.</p>
+<div class="rl" id="readLists"></div>
+<div class="src"><b>태그 출처</b> · 교과수록(3-1, 3-2): 시흥능곡초(경기도교육청 공립) 2026학년도 3학년 추천도서 목록의 표기 · 2-2 교과 수록: 서점의 「2022 개정 교육과정 초등 교과 수록도서」 분류 · 사서추천: 국립어린이청소년도서관 초등 저학년 사서추천도서 · 문체부 작은도서관: 「마을을 담은 그림책 10」 · 우수과학도서: 미래창조과학부(2016), 한국과학창의재단(2017) 선정 · 100선: 학교도서관저널·Weekly 경향 「어린이·청소년책 100선」. 목록에 오른 사실만 확인했고 책 내용은 직접 읽지 못했습니다. 오래된 선정 도서는 절판되었을 수 있으니 도서관에서 찾아보세요.</div>
+</section>
+
+<style>
+.qsheet{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:14px 18px;margin-bottom:16px}
+.qsheet .qh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1.5px solid var(--ink);padding-bottom:8px;margin-bottom:6px}
+.qsheet .qh b{font:400 1.25rem var(--display)}
+.qsheet .qh span{font-size:.84rem;color:var(--soft)}
+.qsheet .qh .sub{display:inline-block;font-size:.75rem;font-weight:700;color:#fff;border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:3px}
+.qsheet .sub.sc{background:var(--blue)}.qsheet .sub.so{background:var(--green)}
+.qq{padding:10px 0;border-bottom:1px dashed var(--line)}.qq:last-child{border-bottom:0}
+.qq label{display:block;font-weight:700;margin-bottom:6px}
+.qq textarea{width:100%;min-height:64px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);resize:vertical}
+.qq .pgn{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:4px;font-size:.85rem;color:var(--soft)}
+.qq .pgn input{width:4.5em;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);text-align:center}
+.qq.open label{color:var(--soft)}
+.saved{font-size:.8rem;color:var(--green)}
+.dlbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}.dlbar p{margin:0;flex:1 1 320px}
+.dlbar button+button{margin-left:-4px}
+.dlbar button{border:0;border-radius:10px;background:var(--green);color:var(--card);font-weight:700;padding:10px 18px}
+.dlmsg{font-size:.85rem;color:var(--soft)}
+.subtabs{display:flex;gap:0;margin:0 0 14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
+.subtabs button{border:0;border-right:1px solid var(--line);background:var(--card);padding:8px 26px;font-weight:500;border-radius:0}
+.subtabs button:last-child{border-right:0}
+.subtabs button[aria-pressed="true"]{background:var(--ink);color:var(--card);font-weight:700}
+.qsheet .qh .sub.ko{background:#8a5a14}
+.wbn{margin:6px 0 2px;font-size:.85rem;color:var(--soft)}
+.ty{display:inline-block;font-size:.72rem;font-weight:700;border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.ty.t0{background:var(--pencil-bg);color:#7a5a00;border:1px solid #e3c75c}.ty.t1{background:var(--green-bg);color:var(--green);border:1px solid var(--green)}.ty.t2{background:#fbe5de;color:#a3412a;border:1px solid #e9a994}
+</style>
+<section class="view" id="v-q" aria-label="개념 질문지">
+<div class="dlbar"><p>책을 읽고 여기에 바로 답을 쓰거나, PDF를 내려받아 인쇄해서 씁니다. 화면에 쓴 답은 이 기기에 저장됩니다.</p><button type="button" id="dlWb" hidden>사회·과학 워크북 PDF</button><button type="button" id="dlPdf" hidden>국어·더 읽기 질문지 PDF</button><span id="dlMsg" class="dlmsg" aria-live="polite"></span></div>
+<div class="chips" id="qChips" role="group" aria-label="주 고르기"></div>
+<div class="subtabs" id="qSub" role="group" aria-label="과목 고르기"></div>
+<div id="qSheets"></div>
+</section>
+
+<style>
+.voc .vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0}
+.voc .vc{border:1px solid #c9d7e3;border-radius:10px;padding:10px 12px;background:#f6f9fc}
+.voc .vw{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.voc .vw b{font-size:1.2rem;color:#1d2a26}.voc .hj{font-size:1.05rem;color:#2d5f8a}.voc .vu{margin-left:auto;font-size:.72rem;color:#56655f}
+.voc .hk{font-size:.8rem;color:#2d5f8a;margin-top:2px}.voc .vm{margin-top:6px;font-weight:600}.voc .ve{font-size:.85rem;color:#56655f;margin-top:3px}
+.voc.hid .vm,.voc.hid .ve{filter:blur(6px);user-select:none}
+.voc .vc label{display:block;font-size:.8rem;margin-top:8px;font-weight:700}.voc .vc textarea{width:100%;min-height:52px}
+.voc .ox{margin-top:8px;border-top:1px dashed #c9d7e3;padding-top:8px}.voc .ox h4{margin:0 0 6px}.voc .oxr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 0}.voc .oxr span{flex:1 1 260px}.voc .oxr button{min-width:40px;min-height:36px;border-radius:8px;border:1px solid #9aa8a2;background:#fff;font-weight:700;cursor:pointer}.voc .oxr em{font-style:normal;font-size:.85rem}.voc .oxr em.ok{color:#1f6b52}.voc .oxr em.no{color:#b2472c}
+.voc .vsrc{font-size:.75rem;color:#56655f;margin:8px 0 0}
+button.lk{background:none;border:1px solid #1f6b52;color:#1f6b52;border-radius:8px;padding:4px 10px;font-weight:700;cursor:pointer;min-height:32px}
+.kmore{margin:6px 0 2px;font-size:.85rem;color:#56655f;line-height:1.7}.kadd b{color:#1f6b52}
+.kmore b{color:#7a5a00;margin-right:4px}.kmore span{white-space:nowrap;margin-right:4px}
+.hl{background:#fff1a8;color:inherit;padding:0 3px;border-radius:3px}
+.dla{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;background:#1f6b52;color:#fff!important;font-size:.75rem;font-weight:700;text-decoration:none;white-space:nowrap;vertical-align:1px}
+small+.dla{margin:4px 0 0;display:table}
+.ssw{display:block;margin:3px 0}
+.drn{margin:6px 0 0;padding:6px 8px;background:#eef4fa;border-radius:6px;font-size:.85rem}
+.ylink{display:inline-block;margin-top:4px;font-size:.82rem;color:#1f6b52;font-weight:700}
+.rs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.rc h3{font-size:1.15rem;margin-bottom:6px}
+.rc p{margin:4px 0;font-size:.92rem}
+.rc ul,.rc ol{margin:4px 0;padding-left:1.2em;font-size:.92rem}
+.rc li{margin:3px 0}
+.dl{display:flex;flex-direction:column;gap:8px}
+.dl .row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper)}
+.dl .row b{display:block}.dl .row small{color:var(--soft);font-size:.8rem}
+.dl button{flex:none;border:0;border-radius:8px;background:var(--green);color:var(--card);font-weight:700;padding:7px 12px}
+.dl button[disabled]{opacity:.45}
+.lk a{color:var(--green);font-weight:500}
+.rc table{border-collapse:collapse;width:100%;min-width:0;font-size:.88rem;table-layout:auto}
+.rc th,.rc td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.rc thead th{background:var(--green-bg)}
+.wide{grid-column:1/-1}
+</style>
+<section class="view" id="v-res" aria-label="자료와 안내">
+<div class="rs">
+<div class="rc wide"><h3>인쇄용 자료 내려받기</h3>
+<div class="dl" id="dlList"></div>
+<p class="dlmsg" id="dlResMsg" aria-live="polite"></p>
+<p class="note" style="margin:6px 0 0">Claude 안에서 열었을 때만 내려받기 버튼이 작동합니다.</p></div>
+
+<div class="rc lk"><h3>함께 쓰는 페이지</h3><ul>
+<li><a href="https://claude.ai/artifact/AHz6o6wqEUBcDmzSFWsrgo">우리집 연산 연습장</a> · 태블릿으로 연산·구구단 연습, 기록 저장</li>
+<li><a href="https://claude.ai/artifact/15hyTEFBKDER6p1YZiL1h7">3학년 사회·과학 혼자 공부법</a> · 공부 방법과 근거</li>
+<li><a href="https://claude.ai/artifact/HUXFEMK4JifkHMKBwKX35S">겨울방학 2·3학년 준비 안내서</a> · 과목별 단원과 학년 준비</li>
+</ul><p class="note" style="margin:6px 0 0">링크는 Claude에 로그인한 계정에서 열립니다.</p></div>
+
+<div class="rc"><h3>모르는 문제가 나오면 (3단계)</h3><ol>
+<li>문제를 소리 내어 한 번 더 읽는다.</li>
+<li>그림을 그리거나, 문제집 앞쪽 개념 설명과 예제를 다시 본다.</li>
+<li>그래도 모르면 ★ 표시하고 다음 문제로 넘어간다.</li></ol>
+<p>★ 옆 포스트잇에 「어디서 막혔는지」 한 줄 쓰기. 수아는 3단계 뒤 해설을 보고, 덮고 다시 풀기.</p>
+<p><b>부모님 점검</b> · 별표 문제만 보고 「어디까지 알겠어?」부터 물어보기.</p></div>
+
+<div class="rc"><h3>동기부여</h3>
+<table><thead><tr><th>주기</th><th>무엇을</th><th>보상</th></tr></thead><tbody>
+<tr><td>매일</td><td>오늘 할 일 다 끝내기</td><td>게임이나 자유 시간</td></tr>
+<tr><td>매주</td><td>체크 80% 이상</td><td>아이가 고르는 주말 활동 또는 정해진 용돈</td></tr>
+<tr><td>방학 끝</td><td>계획 완주</td><td>미리 정해 둔 선물이나 체험</td></tr></tbody></table>
+<p>문제 하나, 책 한 권마다 보상하지 않기. 책 읽기에는 돈을 붙이지 않기. 칭찬은 「혼자 다시 풀었네」처럼 한 일을 짚어서.</p></div>
+
+<div class="rc"><h3>사회·과학 개념 공부에 더 쓸 만한 책</h3><ul>
+<li><b>달리쌤의 3·4학년 사회·과학 교과 어휘 200</b> · 교보문고에서 「달리쌤 교과 어휘」로 찾기</li>
+<li><b>「초등학생을 위한 거의 모든 사회 개념어」「…과학 개념어」</b> · 사람in, 개념어 사전처럼</li>
+<li><b>「달꿈이와 동화로 배우는 2학년 과학」</b> · 나단용, 무료 독후활동지 있음</li></ul>
+<p class="note" style="margin:4px 0 0">서점 소개로만 확인했습니다. 미리보기로 난이도를 보고 고르세요.</p></div>
+
+<div class="rc"><h3>어린이 신문 (금요일 스크랩용)</h3><ul>
+<li><b>일간</b> · 어린이조선일보, 소년한국일보, 어린이동아</li>
+<li><b>경제</b> · 어린이경제신문, 주니어 생글생글(주간), KBR 어린이경제신문</li>
+<li><b>무료</b> · 내친구서울 (서울 초등 3~6학년, 학교 배부)</li></ul>
+<p>구독 전에 도서관에서 비교해 보고, 주간지는 방학 중 발행 여부를 확인하세요. 자세한 내용은 「어린이 신문 구독 안내」 PDF.</p></div>
+</div>
+</section>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var DN=['월','화','수','목','금','일'];
+var BASE={
+ s:[['사회·과학 독서록','디딤돌','리딩','연산'],['독서록','문해력_기본','디딤돌','리스닝','연산','한문'],['독서록','디딤돌','리딩','연산','한문'],['독서록','문해력_어휘','디딤돌','영어 그래머','연산','한문'],['독서록','어린이 신문 스크랩하기','디딤돌','리딩','연산','한문','리스닝'],[]],
+ n:[['독서록','디딤돌','리딩','구구단, 연산','한문'],['독서록','문해력_기본','디딤돌','리스닝','구구단, 연산','한문'],['독서록','디딤돌','리딩','구구단, 연산','한문'],['독서록','문해력_어휘','디딤돌','리스닝','구구단, 연산','한문'],['독서록','어린이 신문 스크랩하기','디딤돌','리딩','구구단, 연산','한문'],['세줄쓰기']]
+};
+var KIDS=[{k:'s',name:'수아',sub:'3학년 준비'},{k:'n',name:'나단',sub:'2학년 준비'}];
+var SSL={0:'사회·과학 독서·개념 질문',4:'사회·과학 문제집',5:'사회·과학 실습 (주말)'},SSF={0:'mon',4:'wed',5:'fri'},SSFIRST={0:1};
+var QS={"여름이의 개울 관찰 일기": ["여름이가 관찰 일기에 적은 내용 중 한 부분을 골라 그대로 옮겨 적어 보세요. 날짜와 관찰한 것이 들어간 부분이면 좋아요.", "관찰할 때 눈 말고 어떤 감각을 쓸 수 있을까요? 책에 나온 예를 들어 내 말로 써 보세요.", "개울에서 관찰한 생물 하나를 크게 그려 보세요. 몸의 각 부분에 이름표를 붙이고, 크기와 색도 적어 보세요."], "아빠하고 나하고 메뚜기 잡으러 가요": ["메뚜기는 어디에 사나요?", "메뚜기의 몸은 어떻게 생겼나요? 몸이 몇 부분으로 나뉘고 다리는 몇 개인지 써 보세요.", "메뚜기의 생김새는 사는 곳에서 살아가기에 어떤 점이 좋을까요?"], "어슬렁어슬렁 동네 관찰기": ["책에 나온 동네 장소를 다섯 곳 찾아 적어 보세요.", "그중 두 곳에서 사람들은 무엇을 하나요? 우리 동네에도 그런 곳이 있는지 함께 써 보세요.", "우리 집을 가운데에 놓고 우리 동네 그림지도를 그려 보세요. 학교, 놀이터, 가게 등 장소 다섯 곳을 넣어 보세요."], "작지만 힘 센 도르래": ["책에서 도르래가 무엇인지 설명한 문장을 찾아 그대로 옮겨 적어 보세요.", "도르래를 쓰면 무엇이 편해지나요? 우리 주변에서 도르래를 볼 수 있는 곳 두 곳과 함께 써 보세요.", "도르래로 물건을 들어 올리는 모습을 그려 보세요. 바퀴, 줄, 물건을 그리고 당기는 방향과 물건이 움직이는 방향을 화살표로 표시해 보세요."], "Levers Lessen the Load": ["지레(lever)는 무엇인가요? 우리말로 써 보세요.", "시소에서 받침점(fulcrum)은 어디인가요?", "집에서 지레를 이용하는 물건 두 가지를 찾아 써 보세요."], "종이 한 장의 마법, 지도": ["책에서 「지도」와 「범례」의 뜻을 설명한 부분을 찾아 옮겨 적어 보세요.", "지도에 기호를 쓰는 까닭은 무엇일까요? 기호가 없다면 어떤 점이 불편할지 내 말로 써 보세요.", "나만의 지도 기호를 다섯 개 만들어, 그 기호를 넣은 우리 집 근처 지도를 그려 보세요. 오른쪽 아래에 범례, 위쪽에 방위표도 넣어 보세요."], "나는 3학년 2반 7번 애벌레": ["애벌레는 무엇을 먹고 자라나요? 그 내용이 나온 문장을 찾아 옮겨 적어 보세요.", "번데기 때는 왜 움직이지 않을까요? 책의 내용을 바탕으로 내 생각을 써 보세요.", "배추흰나비의 한살이를 네 칸으로 그려 보세요. 알 → 애벌레 → 번데기 → 어른벌레 순서로 화살표를 넣고, 칸마다 한 줄 설명을 붙여 보세요."], "지렁이 키우지렁": ["지렁이는 어디에 사나요?", "지렁이는 흙에 어떤 도움을 주나요?", "지렁이를 키울 때 무엇을 조심해야 하나요?"], "노각 씨네 옥상 꿀벌": ["꿀벌은 무리 안에서 어떤 일을 나눠 하나요?", "꿀벌은 꽃에서 무엇을 가져오나요?", "꿀벌이 사라지면 식물에게 어떤 일이 생길까요?"], "우리 가족이 살아온 동네 이야기": ["책에서 옛날 동네와 지금 동네가 달라진 점을 두 가지 찾아 적어 보세요.", "동네가 바뀐 까닭은 무엇일까요? 엄마, 아빠께 어릴 때 우리 동네 이야기를 듣고 달라진 점도 함께 써 보세요.", "종이를 반으로 나눠 왼쪽에는 엄마, 아빠가 어릴 때 우리 동네를, 오른쪽에는 지금 우리 동네를 그려 보세요. 달라진 곳에 동그라미를 쳐 보세요."], "떡이 입안에 떡!": ["명절마다 먹는 떡 세 가지와 그 명절을 짝지어 써 보세요.", "떡은 무엇으로 만드나요?", "옛날 사람들은 왜 명절마다 떡을 만들었을까요?"], "너와 나의 강낭콩": ["씨가 싹 트려면 무엇이 필요한가요? 책에서 그 내용이 나온 문장을 찾아 옮겨 적어 보세요.", "떡잎은 어떤 일을 할까요? 책 속 강낭콩과 내가 키운 강낭콩을 비교해서 써 보세요.", "강낭콩의 한살이를 순서대로 그려 보세요. 씨 → 싹 → 떡잎 → 본잎 → 꽃 → 꼬투리(열매). 내 관찰 일기에서 잰 키도 함께 적어 보세요."], "씨앗은 어디로 갔을까?": ["씨앗은 어떤 방법으로 멀리 퍼지나요? 두 가지 써 보세요.", "씨앗이 싹 트려면 무엇이 필요한가요?", "씨앗이 멀리 퍼지면 식물에게 어떤 점이 좋을까요?"], "사회가 재밌어지는 3학년 맞춤사회": ["책에서 「고장」의 뜻과 「방위표, 기호, 범례」의 뜻을 찾아 옮겨 적어 보세요.", "옛날과 오늘날 달라진 생활 모습 두 가지를 쓰고, 어느 쪽이 더 좋은지 내 생각과 까닭을 써 보세요.", "4주 동안 배운 사회를 한 장의 마인드맵으로 그려 보세요. 가운데에 「우리 고장」을 쓰고, 장소·지도·옛날과 오늘날 세 가지로 가지를 뻗어 그림과 낱말을 채워 보세요."], "빵값이 너무 비싸": ["빵값은 무엇에 따라 정해지나요?", "빵값이 너무 비싸면 어떤 일이 생기나요?", "여우 씨는 알맞은 값을 어떻게 찾았나요?"], "나는 빛나는 3학년이야": ["가장 기억에 남는 아이는 누구이고, 그 아이에게 어떤 일이 있었나요?", "책에 나온 3학년 생활 중에서 기대되는 것과 그 까닭을 써 보세요.", "나와 가장 비슷한 아이는 누구인가요? 그 까닭은?"], "깊은 밤 필통 안에서": ["이야기에 나오는 인물들을 소개해 보세요.", "보이거나 들리는 것처럼 실감 나는 표현 두 개를 옮겨 쓰세요.", "가장 재미있던 장면과 그 까닭을 써 보세요."], "까먹어도 될까요": ["이야기의 처음, 가운데, 끝을 한 문장씩 써 보세요.", "주인공이 가장 고민한 것은 무엇인가요?", "제목 「까먹어도 될까요」에 대한 내 생각과 그 까닭을 써 보세요."], "내가 우리 집에 온 날": ["이야기에서 일어난 중요한 일 세 가지를 차례대로 써 보세요.", "그중 한 가지 일이 일어난 까닭과, 그래서 어떻게 되었는지 써 보세요.", "인물의 마음이 바뀐 장면과 그 까닭을 써 보세요."], "발레하는 할아버지": ["할아버지는 어떤 사람인가요?", "주변 사람들은 할아버지가 발레를 하는 것을 어떻게 생각했나요?", "할아버지에게 하고 싶은 말과 그 까닭 두 가지를 써 보세요."], "다시 하면 되지 뭐": ["주인공은 무엇 때문에 속상했나요?", "주인공은 어떻게 다시 해 보았나요?", "나도 다시 해 보고 싶은 일은 무엇인가요?"], "받침구조대": ["책에서 받침이 있는 낱말 다섯 개를 찾아 써 보세요.", "그중 읽기 어려웠던 낱말은 무엇인가요?", "받침 있는 낱말을 넣어 문장 하나를 만들어 보세요."], "빈 집에 온 손님": ["이야기에 나오는 인물은 누구누구인가요?", "주인공이 가장 무서웠을 때는 언제인가요? 그때 마음은 어땠을까요?", "내가 주인공이었다면 어떻게 했을까요?"], "별일 없는 수요일": ["주인공에게 어떤 일이 생겼나요?", "주인공은 그 일을 어떻게 해결했나요? 차례대로 써 보세요.", "내가 겪은 비슷한 일을 차례대로 써 보세요."], "괴상한 내 친구를 소개합니다": ["주인공의 친구는 어떤 점이 특별한가요?", "주인공은 친구를 사귈 때 어떤 마음이었나요?", "내 친구 한 명을 소개하는 문장 세 개를 써 보세요."]};
+var WBT=["여름이의 개울 관찰 일기", "어슬렁어슬렁 동네 관찰기", "작지만 힘 센 도르래", "종이 한 장의 마법, 지도", "나는 3학년 2반 7번 애벌레", "우리 가족이 살아온 동네 이야기", "너와 나의 강낭콩", "사회가 재밌어지는 3학년 맞춤사회"]
+var B=function(t,m,tags,pt,q){return {t:t,m:m||'',g:tags||[],p:pt||'',q:q||'',qs:QS[t]||null}};
+function K(o){return {t:o.t,part:o.part||'',m:o.m||'',g:o.g||[],p:o.p||'',q:o.q||'',qs:o.qs,u:o.u||''}}
+function bkT(b){return b.t+(b.part?' ('+b.part+')':'')}
+var VD={"측정": {"w": "측정", "h": "測定", "k": "헤아릴 측 · 정할 정", "m": "도구와 단위를 써서 길이, 무게, 시간 등을 재는 것", "e": "자로 연필의 길이를 측정했다.", "u": "힘과 우리 생활", "s": "밤비쌤 3학년 과학 교과 어휘"}, "분류": {"w": "분류", "h": "分類", "k": "나눌 분 · 무리 류", "m": "같은 성질을 가진 것끼리 모아 무리를 짓는 것", "e": "동물을 다리 수에 따라 분류했다.", "u": "동물의 생활", "s": "밤비쌤 3학년 과학 교과 어휘"}, "수평": {"w": "수평", "h": "水平", "k": "물 수 · 평평할 평", "m": "기울어지지 않고 평평한 상태", "e": "수평계를 놓아 책상이 수평인지 확인했다.", "u": "힘과 우리 생활", "s": "밤비쌤 3학년 과학 교과 어휘"}, "균형": {"w": "균형", "h": "均衡", "k": "고를 균 · 저울대 형", "m": "힘이나 무게가 한쪽으로 치우치지 않고 고르게 안정된 상태", "e": "시소 양쪽에 앉은 사람의 무게가 같으면 균형을 이룬다.", "u": "힘과 우리 생활", "s": "밤비쌤 3학년 과학 교과 어휘"}, "서식": {"w": "서식", "h": "棲息", "k": "깃들일 서 · 쉴 식", "m": "동물이나 식물이 일정한 곳에 자리 잡고 살아가는 것", "e": "다람쥐는 숲에서 서식한다.", "u": "동물의 생활", "s": "밤비쌤 3학년 과학 교과 어휘"}, "적응": {"w": "적응", "h": "適應", "k": "맞을 적 · 응할 응", "m": "사는 곳의 환경에 알맞게 몸의 생김새나 생활 방식이 맞춰지는 것", "e": "선인장은 사막에 적응해 잎이 가시로 되어 있다.", "u": "동물의 생활", "s": "밤비쌤 3학년 과학 교과 어휘"}, "변태": {"w": "변태", "h": "變態", "k": "변할 변 · 모습 태", "m": "동물이 자라면서 모습이 크게 바뀌는 것", "e": "올챙이가 개구리로 변태한다.", "u": "생물의 한살이", "s": "밤비쌤 3학년 과학 교과 어휘"}, "성충": {"w": "성충", "h": "成蟲", "k": "이룰 성 · 벌레 충", "m": "다 자라서 알을 낳을 수 있는 곤충", "e": "번데기에서 나온 나비는 성충이다.", "u": "생물의 한살이", "s": "밤비쌤 3학년 과학 교과 어휘"}, "부화": {"w": "부화", "h": "孵化", "k": "알 깔 부 · 될 화", "m": "알 속의 새끼가 껍데기를 깨고 밖으로 나오는 것", "e": "달걀에서 병아리가 부화했다.", "u": "생물의 한살이", "s": "밤비쌤 3학년 과학 교과 어휘"}, "구조": {"w": "구조", "h": "構造", "k": "얽을 구 · 지을 조", "m": "여러 부분이 모여 이루어진 짜임", "e": "꽃의 구조를 돋보기로 살펴보았다.", "u": "식물의 생활", "s": "밤비쌤 3학년 과학 교과 어휘"}, "번식": {"w": "번식", "h": "繁殖", "k": "번성할 번 · 불릴 식", "m": "생물이 자손을 늘려 퍼뜨리는 것", "e": "강낭콩은 씨앗으로 번식한다.", "u": "식물의 생활", "s": "밤비쌤 3학년 과학 교과 어휘"}, "생장": {"w": "생장", "h": "生長", "k": "날 생 · 길 장", "m": "생물이 나서 자라 점점 커지는 것", "e": "물과 햇빛을 받은 강낭콩이 쑥쑥 생장했다.", "u": "식물의 생활", "s": "밤비쌤 3학년 과학 교과 어휘"}, "잎몸": {"w": "잎몸", "h": "", "k": "", "m": "잎을 이루는 넓은 부분", "e": "강낭콩 잎의 잎몸은 넓고 둥글다.", "u": "식물의 생활", "s": "hi_science_ 3학년 1학기 과학 용어"}, "잎맥": {"w": "잎맥", "h": "", "k": "", "m": "잎몸에서 선처럼 보이는 부분 (물과 양분이 지나는 길)", "e": "잎을 빛에 비추면 잎맥이 잘 보인다.", "u": "식물의 생활", "s": "hi_science_ 3학년 1학기 과학 용어"}, "잎자루": {"w": "잎자루", "h": "", "k": "", "m": "잎몸과 줄기 사이를 잇는 부분", "e": "잎자루를 잡고 잎을 들어 보았다.", "u": "식물의 생활", "s": "hi_science_ 3학년 1학기 과학 용어"}};
+var VOC=[["측정", "수평", "균형", "분류", "서식", "적응", "변태", "성충", "부화", "구조", "번식", "생장"], ["측정", "분류"], ["수평", "균형", "측정"], ["서식", "적응", "분류", "변태", "성충", "부화"], ["구조", "번식", "생장", "잎몸", "잎맥", "잎자루"]];
+var OX=[[["시소가 한쪽으로 기울어 있으면 균형을 이룬 상태이다.", "X"], ["알 속의 새끼가 껍데기를 깨고 나오는 것을 부화라고 한다.", "O"], ["수평은 한쪽으로 기울어진 상태를 말한다.", "X"], ["식물이 씨앗으로 자손을 늘리는 것도 번식이다.", "O"]], [["자로 연필 길이를 재는 것은 측정이다.", "O"], ["동물을 다리 수에 따라 나누는 것은 분류이다.", "O"]], [["책상 위에 놓은 구슬이 한쪽으로 굴러가면 책상은 수평이다.", "X"], ["시소 양쪽 무게가 같으면 균형을 이룬다.", "O"]], [["번데기에서 막 나온 나비는 성충이다.", "O"], ["올챙이가 개구리가 되는 것처럼 모습이 크게 바뀌는 것을 적응이라고 한다.", "X"]], [["잎몸과 줄기 사이를 잇는 부분은 잎맥이다.", "X"], ["강낭콩이 자라 점점 커지는 것은 생장이다.", "O"]]];
+var DRU={"어슬렁어슬렁 동네 관찰기": "https://www.yes24.com/Product/Goods/7324683", "나는 3학년 2반 7번 애벌레": "https://www.yes24.com/product/goods/25283908", "너와 나의 강낭콩": "https://www.yes24.com/product/goods/125104185", "지렁이 키우지렁": "https://www.yes24.com/Product/Search?query=%EC%A7%80%EB%A0%81%EC%9D%B4%20%ED%82%A4%EC%9A%B0%EC%A7%80%EB%A0%81", "노각 씨네 옥상 꿀벌": "https://www.yes24.com/Product/Search?query=%EB%85%B8%EA%B0%81%20%EC%94%A8%EB%84%A4%20%EC%98%A5%EC%83%81%20%EA%BF%80%EB%B2%8C", "씨앗은 어디로 갔을까?": "https://image.yes24.com/images/00_Event/2020/0429Elementary/43187216.pdf"};
+function dlA(t){return DRU[t]?'<a class="dla" href="'+esc(DRU[t])+'" target="_blank" rel="noopener">⬇ 독서지도안</a>':''}
+function hlK(b){return b.u?'<mark class="hl">「'+esc(bkT(b))+'」</mark><a class="dla" href="'+esc(b.u)+'" target="_blank" rel="noopener">⬇ 독서지도안</a>':'「'+esc(bkT(b))+'」'}
+function hlT(t){return DRU[t]?'<mark class="hl">「'+esc(t)+'」</mark>'+dlA(t):'「'+esc(t)+'」'}
+var KADD={n:[["디스코 팡팡 소시지", "박세랑 · 피카주니어", "https://www.yes24.com/product/goods/116460117"], ["독도 바닷속으로 와 볼래?", "명정구·안미란 · 봄볕", "https://m.yes24.com/Goods/Detail/124225400"], ["받침구조대", "곽미영 · 만만한책방", ""], ["씨앗은 무엇이 되고 싶을까?", "김순한 · 길벗어린이", ""], ["세상에서 가장 힘이 센 말", "이현정 · 달달북스", ""], ["누구를 보낼까요", "이형래 · 국수", ""], ["시원한 책", "이수연 · 발견", ""], ["어둠 속에서 빛나는 생물들", "", ""]],s:[["독도 바닷속으로 와 볼래?","명정구·안미란 · 봄볕","https://m.yes24.com/Goods/Detail/124225400"]]};
+function addK(k){var a=KADD[k];if(!a.length)return '';return '<div class="kmore kadd"><b>집에 있는 책 · 추가</b> <span style="font-size:.8rem">(노란 칸은 독서지도안 있음)</span> '+a.map(function(x){return x[2]?'<span><mark class="hl">「'+esc(x[0])+'」</mark><a class="dla" href="'+esc(x[2])+'" target="_blank" rel="noopener">⬇ 독서지도안</a></span>':'<span>「'+esc(x[0])+'」</span>'}).join(' ')+'</div>'}
+var KMORE={"s": ["내 짝꿍으로 말할 것 같으면", "무슨 소리지?", "거인들이 사는 나라", "우리 집이 더 높아!", "일과 도구", "어린이를 위한 한국의 김치 이야기"], "n": ["잘 커다오, 꽝꽝나무야", "뜨고 지고!", "께롱께롱 놀이노래", "누가 누가 잠자나", "내가 채송화꽃처럼 조그마했을 때", "튀고 싶은 날", "알아서 해가 떴습니다", "아기 토끼와 채송화 꽃", "개구리와 두꺼비는 친구", "낭송하고 싶은 우리 동시", "이게 뭐예요?", "쉬는 시간에 똥 싸기 싫어"]};
+function moreK(k){return addK(k)+'<div class="kmore"><b>더 읽기 · 1학기 교과 수록 책</b> (독서지도안 없음, 시간 날 때) '+KMORE[k].map(function(t){return '<span>「'+esc(t)+'」</span>'}).join(' ')+'</div>'}
+var DRW=[null,['어슬렁어슬렁 동네 관찰기','사회'],['지렁이 키우지렁','과학'],['나는 3학년 2반 7번 애벌레','과학'],['너와 나의 강낭콩','과학']];
+var WEEKS=[
+ {name:'준비 주간',start:'2026-12-14',from:2,
+  sci:{t:'준비',mon:'',wed:'과학 어휘 12개 카드 읽고 O·X 풀기 (개념 질문지 → 과학), 문제집 차례에 앞으로 풀 단원 표시',fri:'강낭콩 심고 첫 관찰 일기 쓰기 (날짜, 그림, 흙 상태)',books:[]},
+  so:{t:'준비',mon:'',wed:'',fri:'1주차 책 도서관에서 빌려 오기',books:[]},
+  rs:K({"t": "깊은 밤 필통 안에서", "part": "처음~절반", "m": "길상효 · 비룡소", "g": ["3-1 국어활동 수록", "YES24 독서지도안"], "u": "https://www.yes24.com/Product/Goods/97813753", "p": "인물(연필들) 이름과 성격에 표시하며 읽기, 모르는 낱말 3개 국어사전에서 찾기", "q": "필통 속 인물 중 가장 마음에 드는 인물과 그 까닭", "qs": ["필통 안에는 누가 사나요? 인물들을 소개해 보세요.", "새 연필은 어떤 성격인가요? 그렇게 생각한 문장을 찾아 옮겨 써 보세요.", "가장 마음에 드는 인물과 그 까닭을 써 보세요."]}),rn:K({"t": "내 마음 ㅅㅅㅎ", "part": "", "m": "김지영 · 사계절", "g": ["2-1 국어활동 수록", "YES24 독서지도안"], "u": "https://www.yes24.com/Product/Goods/101477725", "p": "ㅅㅅㅎ 낱말을 찾을 때마다 소리 내어 읽기", "q": "오늘 내 마음과 맞는 ㅅㅅㅎ 낱말과 그 까닭", "qs": ["책에 나온 ㅅㅅㅎ 낱말을 다섯 개 찾아 써 보세요.", "주인공의 마음이 바뀐 장면은 어디인가요? 처음 마음과 나중 마음을 써 보세요.", "오늘 내 마음과 맞는 ㅅㅅㅎ 낱말을 고르고 그 까닭을 써 보세요."]})},
+ {name:'1주차',start:'2026-12-21',hol:{4:'성탄절: 사회·과학 문제집은 목요일로'},
+  sci:{t:'과학자처럼 관찰하기',mon:'책을 읽고 개념 질문 3개에 답 쓰기, 과학 어휘 카드로 내 문장 쓰기',wed:'탐구 방법(관찰·측정) 단원',fri:'귤 하나를 다섯 감각으로 관찰해 기록하기, 강낭콩 관찰 일기 이어 쓰기',
+   books:[B('여름이의 개울 관찰 일기','신동경 · 천둥거인',['100선']),B('아빠하고 나하고 메뚜기 잡으러 가요','더 읽기',['우수과학도서 2016'])]},
+  so:{t:'우리 동네 여러 장소',mon:'책을 읽고 개념 질문 3개에 답 쓰기',wed:'우리가 사는 곳 단원의 장소 부분',fri:'동네 산책하며 공공기관 세 곳을 찾아 사진 찍고 하는 일 한 줄씩',
+   books:[B('어슬렁어슬렁 동네 관찰기','',['문체부 작은도서관'])]},
+  rs:K({"t": "깊은 밤 필통 안에서", "part": "끝까지", "m": "길상효 · 비룡소", "g": ["3-1 국어활동 수록", "YES24 독서지도안"], "u": "https://www.yes24.com/Product/Goods/97813753", "p": "감각적 표현 찾기: 보이고 들리고 느껴지는 표현에 밑줄. 다 읽으면 YES24 독서지도안 활동 한 가지", "q": "실감 나는 표현 두 개를 옮겨 쓰고 고른 까닭", "qs": ["보이거나 들리는 것처럼 실감 나는 표현 두 개를 옮겨 쓰세요.", "이야기의 처음, 가운데, 끝을 한 문장씩 써 보세요.", "내 필통 속 물건이 말을 한다면 나에게 무슨 말을 할까요?"]}),rn:K({"t": "세상에 둘도 없는 반짝이 신발", "part": "", "m": "제인 고드윈 · 모래알", "g": ["2-1 국어 가 수록", "YES24 독서지도안"], "u": "https://www.yes24.com/product/goods/64411907", "p": "인물의 마음 짐작하며 읽기", "q": "라라가 짝짝이 신발을 신고 다닐 때 마음", "qs": ["라라가 가장 아끼는 물건은 무엇이고, 왜 아끼나요?", "라라는 신발 한 짝을 잃어버린 뒤 어떻게 했나요?", "나에게 세상에 둘도 없는 물건은 무엇인가요? 그 까닭도 써 보세요."]})},
+ {name:'2주차',start:'2026-12-28',hol:{4:'신정: 사회·과학 문제집은 목요일로'},
+  sci:{t:'힘과 도구',mon:'책을 읽고 개념 질문 3개에 답 쓰기, 과학 어휘 카드로 내 문장 쓰기',wed:'힘과 우리 생활 단원',fri:'옷걸이와 종이컵으로 양팔저울 만들어 집 물건 세 개를 무거운 순서로 놓기',
+   books:[B('작지만 힘 센 도르래','김기연 · 한국삐아제',['도구 원리']),B('Levers Lessen the Load','Andi Diehn · 영어 그림책, 더 읽기',['미국 교사단체 추천']),B('지렁이 키우지렁','더 읽기 · 3주 동물의 생활 미리 보기',['사서추천'])]},
+  so:{t:'지도와 방위',mon:'책을 읽고 개념 질문 3개에 답 쓰기',wed:'지도 단원',fri:'집에서 학교까지 약도에 방위표와 내가 만든 기호 세 개 넣기',
+   books:[B('종이 한 장의 마법, 지도','류재명 · 길벗어린이',['3-2 국어 교과서 수록'])]},
+  rs:K({"t": "해바라기가 된 우산", "part": "1~2부", "m": "천선옥 · 고래책빵 (동시집)", "g": ["3-1 국어활동 수록", "YES24 독서지도안"], "u": "https://www.yes24.com/Product/Search?query=%ED%95%B4%EB%B0%94%EB%9D%BC%EA%B8%B0%EA%B0%80%20%EB%90%9C%20%EC%9A%B0%EC%82%B0", "p": "동시 한 편씩 소리 내어 읽기, 흉내 내는 말에 동그라미", "q": "가장 마음에 드는 동시 한 편과 그 까닭", "qs": ["흉내 내는 말(소리나 모양을 흉내 낸 말) 다섯 개를 찾아 써 보세요.", "가장 마음에 드는 동시의 제목과 그 까닭을 써 보세요.", "그 동시를 읽으면 떠오르는 장면을 내 말로 설명해 보세요."]}),rn:K({"t": "용기를 내, 비닐장갑!", "part": "", "m": "유설화 · 책읽는곰", "g": ["2-1 국어활동 수록", "YES24 독서지도안"], "u": "https://www.yes24.com/product/goods/98999287", "p": "일이 일어난 차례를 손가락으로 세며 읽기", "q": "내가 용기를 냈던 일 한 가지", "qs": ["비닐장갑은 처음에 왜 걱정했나요?", "캠프에서 어떤 일이 일어났나요? 차례대로 써 보세요.", "내가 용기를 냈던 일을 하나 써 보세요."]})},
+ {name:'3주차',start:'2027-01-04',
+  sci:{t:'동물의 생활',mon:'책을 읽고 개념 질문 3개에 답 쓰기, 과학 어휘 카드로 내 문장 쓰기',wed:'동물의 생활 단원',fri:'동물 열 마리를 골라 기준 두 가지로 나눈 분류표 만들기',
+   books:[B('나는 3학년 2반 7번 애벌레','김원아 · 창비',['교과수록 3-1']),B('노각 씨네 옥상 꿀벌','이혜란 · 창비, 더 읽기',['우수과학도서 2017'])]},
+  so:{t:'옛날과 오늘날',mon:'책을 읽고 개념 질문 3개에 답 쓰기',wed:'옛날과 오늘날의 생활 모습 단원',fri:'태어난 해부터 올해까지 내 연표 만들기, 조부모님 어릴 적 이야기 한 가지 듣고 적기',
+   books:[B('우리 가족이 살아온 동네 이야기','',['문체부 작은도서관']),B('떡이 입안에 떡!','더 읽기',['사서추천'])]},
+  rs:K({"t": "해바라기가 된 우산", "part": "3~4부", "m": "천선옥 · 고래책빵 (동시집)", "g": ["3-1 국어활동 수록", "YES24 독서지도안"], "u": "https://www.yes24.com/Product/Search?query=%ED%95%B4%EB%B0%94%EB%9D%BC%EA%B8%B0%EA%B0%80%20%EB%90%9C%20%EC%9A%B0%EC%82%B0", "p": "표제작 「해바라기가 된 우산」을 읽고 장면 떠올리기. 다 읽으면 YES24 독서지도안 활동 한 가지", "q": "우산을 왜 해바라기라고 했을지 내 생각", "qs": ["「해바라기가 된 우산」에서 우산을 왜 해바라기라고 했을까요?", "비슷한 것에 빗대어 쓴 표현을 두 개 찾아 옮겨 써 보세요.", "우리 집 물건 하나를 다른 것에 빗대어 짧은 동시를 써 보세요."]}),rn:K({"t": "아빠를 구하라!", "part": "", "m": "송정양 · 미래엔아이세움", "g": ["2-1 국어 가 수록", "YES24 독서지도안"], "u": "https://www.yes24.com/Product/Search?query=%EC%95%84%EB%B9%A0%EB%A5%BC%20%EA%B5%AC%ED%95%98%EB%9D%BC%20%EC%86%A1%EC%A0%95%EC%96%91", "p": "한 장 읽을 때마다 무슨 일이 있었는지 한 줄로 말하기", "q": "자람이와 공주에게 하고 싶은 말", "qs": ["자람이와 공주는 왜 아빠를 구하러 갔나요?", "아빠 회사에서 어떤 일들이 생겼나요? 두 가지 써 보세요.", "우리 가족이 더 많이 이야기하려면 어떻게 하면 좋을까요?"]})},
+ {name:'4주차',start:'2027-01-11',
+  sci:{t:'식물과 한살이',mon:'책을 읽고 개념 질문 3개에 답 쓰기, 과학 어휘 카드로 내 문장 쓰기',wed:'식물 단원',fri:'4주 강낭콩 관찰 일기로 자란 길이 그래프와 한살이 그림 그리기',
+   books:[B('너와 나의 강낭콩','김원아',['강낭콩 한살이 동화']),B('씨앗은 어디로 갔을까?','루스 브라운 · 주니어RHK, 더 읽기',['쉬운 그림책'])]},
+  so:{t:'전체 복습',mon:'책을 읽고 개념 질문 3개에 답 쓰기, 1~3주 답 다시 읽기',wed:'1~3주 문제집 틀린 문제 다시 풀기',fri:'질문 답 공책을 보며 가족 앞에서 사회 세 주제 5분 발표',
+   books:[B('사회가 재밌어지는 3학년 맞춤사회','손혜령',['3학년 사회 총정리']),B('빵값이 너무 비싸','더 읽기',['사서추천'])]},
+  rs:K({"t": "까먹어도 될까요", "part": "", "m": "유은실 · 창비", "g": ["3-1 국어 수록", "YES24 독서지도안"], "u": "https://www.yes24.com/product/goods/112938895", "p": "이야기 간추리기: 처음·가운데·끝을 한 문장씩", "q": "이야기를 세 문장으로 줄여 쓰기", "qs": ["이야기의 처음, 가운데, 끝을 한 문장씩 써 보세요.", "주인공이 가장 고민한 것은 무엇인가요?", "제목 「까먹어도 될까요」에 대한 내 생각과 그 까닭을 써 보세요."]}),rn:K({"t": "아홉 살 마음 사전", "part": "", "m": "박성우 · 창비", "g": ["2-1 국어 나 수록", "YES24 독서지도안"], "u": "https://www.yes24.com/Product/Goods/37211852", "p": "하루에 마음 낱말 열 개씩 읽기", "q": "이번 주 내 마음 낱말 세 개와 그때 있었던 일", "qs": ["처음 알게 된 마음 낱말 세 개를 써 보세요.", "그중 한 낱말이 어울리는 내 경험을 써 보세요.", "마음 낱말 하나를 골라 책처럼 나만의 뜻풀이를 써 보세요."]})}
+];
+
+function dateOf(w,i){var d=new Date(w.start+'T00:00:00');d.setDate(d.getDate()+(i===5?6:i));return d}
+function key(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function md(d){return (d.getMonth()+1)+'/'+d.getDate()}
+var today=new Date();today.setHours(0,0,0,0);
+var curW=0,curD=2;
+(function(){for(var w=0;w<WEEKS.length;w++)for(var i=(WEEKS[w].from||0);i<6;i++)if(key(dateOf(WEEKS[w],i))===key(today)){curW=w;curD=i;return}
+ for(var w2=0;w2<WEEKS.length;w2++)for(var j=(WEEKS[w2].from||0);j<6;j++)if(dateOf(WEEKS[w2],j)>today){curW=w2;curD=j;return}
+ curW=4;curD=0})();
+var CK='vac-plan-v2',ck={};try{ck=JSON.parse(localStorage.getItem(CK)||'{}')||{}}catch(e){}
+function save(){try{localStorage.setItem(CK,JSON.stringify(ck))}catch(e){}}
+
+function itemsFor(kid,w,i){
+ var W=WEEKS[w],out=BASE[kid][i].map(function(n){var it={n:n};if(n==='독서록'){var b=kid==='s'?W.rs:W.rn;var DLS={0:'YES24 독서지도안 활동지 1: 읽기 전 활동',1:'YES24 독서지도안 활동지 2: 읽으면서 내용 확인',3:'YES24 독서지도안 활동지 3: 생각 넓히기',4:'YES24 독서지도안 활동지 4: 마무리 표현 활동'};it.sub='「'+bkT(b)+'」 · '+(i===2?'독서록 질문: '+b.q:(b.u?DLS[i]:'두 권 중 하나 골라 독서지도안 활동지 한 장'));it.dlu=b.u;it.cls='bk'}if(n==='사회·과학 독서록'){var x=DRW[w];it.sub=x?x[1]+' 「'+x[0]+'」 개념 질문 3개 답하고, YES24 독서지도안 활동지로 독서록 쓰기':'준비 주간은 없음';it.cls='ss';if(x)it.dl=x[0]}return it});
+ if(kid==='s'&&SSL[i]!==undefined){
+  var f=SSF[i],parts=[];
+  var bt=function(x){return i===0&&x.books.length?'「'+x.books[0].t+'」 ':''};
+  if(W.sci[f])parts.push('과학: '+bt(W.sci)+W.sci[f]);if(W.so[f])parts.push('사회: '+bt(W.so)+W.so[f]);
+  if(parts.length)out[SSFIRST[i]?'unshift':'push']({n:SSL[i]+(W.sci.t!=='준비'?' ('+W.sci.t+' · '+W.so.t+')':''),sub:parts.join(' / '),cls:'ss'});
+ }
+ if(!out.length)out.push({n:'쉬는 날',sub:'주말에는 마음껏 놀기'});
+ return out;
+}
+function chips(box,arr,cur,fn){box.innerHTML='';arr.forEach(function(a,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i===cur);b.textContent=a.l;if(a.t){var s=document.createElement('span');s.className='t';s.textContent=a.t;b.appendChild(s)}b.onclick=function(){fn(i)};box.appendChild(b)})}
+function renderDay(){
+ chips($('wkChips'),WEEKS.map(function(w){return {l:w.name}}),curW,function(i){curW=i;curD=WEEKS[i].from||0;renderDay()});
+ var W=WEEKS[curW],ds=[];for(var i=(W.from||0);i<6;i++){var d=dateOf(W,i);ds.push({i:i,l:md(d)+' '+DN[i],t:key(d)===key(today)?'오늘':''})}
+ chips($('dChips'),ds,ds.findIndex(function(x){return x.i===curD}),function(j){curD=ds[j].i;renderDay()});
+ var d=dateOf(W,curD);$('dTitle').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+DN[curD]+'요일';
+ $('dHol').textContent=(W.hol&&W.hol[curD])||'';
+ var cols=$('dCols');cols.innerHTML='';
+ KIDS.forEach(function(kid){
+  var box=document.createElement('div');box.className='kid';
+  var its=itemsFor(kid.k,curW,curD),done=0;
+  var ul=document.createElement('ul');ul.className='list';
+  its.forEach(function(it,j){
+   var id=key(d)+'-'+kid.k+'-'+j,li=document.createElement('li');li.className='it'+(it.cls?' '+it.cls:'');
+   var lab=document.createElement('label');lab.htmlFor=id;
+   var nm=document.createElement('span');nm.className='nm';nm.textContent=it.n;
+   if(it.sub){var sm=document.createElement('small');sm.textContent=it.sub;nm.appendChild(sm)}
+   if(it.dlu){var du=document.createElement('a');du.className='dla';du.href=it.dlu;du.target='_blank';du.rel='noopener';du.textContent='⬇ 독서지도안 받기';du.onclick=function(ev){ev.stopPropagation()};nm.appendChild(du)}
+   if(it.dl&&DRU[it.dl]){var da=document.createElement('a');da.className='dla';da.href=DRU[it.dl];da.target='_blank';da.rel='noopener';da.textContent='⬇ 독서지도안 받기';da.onclick=function(ev){ev.stopPropagation()};nm.appendChild(da)}
+   var cb=document.createElement('input');cb.type='checkbox';cb.id=id;cb.checked=!!ck[id];if(cb.checked){done++;li.classList.add('done')}
+   cb.onchange=function(){ck[id]=cb.checked;save();renderDay()};
+   lab.append(nm,cb);li.appendChild(lab);ul.appendChild(li);
+  });
+  var kh=document.createElement('div');kh.className='kh';var h=document.createElement('h2');h.textContent=kid.name;var c=document.createElement('span');c.textContent=done+'/'+its.length+' 완료';kh.append(h,c);
+  var bar=document.createElement('div');bar.className='bar';var bi=document.createElement('i');bi.style.width=(its.length?done/its.length*100:0)+'%';bar.appendChild(bi);
+  box.append(kh,bar,ul);cols.appendChild(box);
+ });
+}
+function renderWeek(){
+ var h='';
+ KIDS.forEach(function(kid){
+  var rows=Math.max.apply(null,BASE[kid.k].map(function(a,i){return a.length+(kid.k==='s'&&SSL[i]!==undefined?1:0)}));
+  h+='<div class="tblw"><table><thead><tr><th></th>'+DN.map(function(d){return '<th>'+d+'</th>'}).join('')+'</tr></thead><tbody>';
+  for(var r=0;r<rows;r++){
+   h+='<tr>'+(r===0?'<th class="who" rowspan="'+rows+'">'+kid.name+'</th>':'');
+   for(var i=0;i<6;i++){
+    var arr=BASE[kid.k][i].slice();if(kid.k==='s'&&SSL[i]!==undefined)arr[SSFIRST[i]?'unshift':'push']('§'+SSL[i]);
+    var v=arr[r]||'';
+    h+=v.charAt(0)==='§'?'<td class="ss">'+esc(v.slice(1))+'</td>':'<td'+(r===0?' class="first"':'')+'>'+esc(v)+'</td>';
+   }
+   h+='</tr>';
+  }
+  if(kid.k==='s')h+='<tr><th class="bkh ssh">사회·과학 책<br><small>월요일에 읽기</small></th><td colspan="6" class="bkrow ssrow">'+WEEKS.filter(function(W){return W.sci.books.length}).map(function(W){return '<span class="ssw"><em>'+esc(W.name)+'</em>과학 '+W.sci.books.map(function(b){return hlT(b.t)}).join(' ')+' · 사회 '+W.so.books.map(function(b){return hlT(b.t)}).join(' ')+'</span>'}).join('')+'<p><mark class="hl">노란 칸</mark>은 YES24 독서지도안이 있는 책입니다. 「⬇ 독서지도안」을 누르면 받는 곳으로 갑니다. 각 주 첫 책이 주교재, 나머지는 더 읽기 책입니다.</p></td></tr>';
+  h+='<tr><th class="bkh">국어 책<br><small>주 1권</small></th><td colspan="6" class="bkrow">'+WEEKS.map(function(W){var b=kid.k==='s'?W.rs:W.rn;return '<span><em>'+esc(W.name)+'</em>'+hlK(b)+'</span>'}).join('')+moreK(kid.k)+'<p><mark class="hl">노란 칸</mark>은 YES24 독서지도안이 있는 책입니다. 「⬇ 독서지도안」을 누르면 받는 곳으로 갑니다. 1학기 교과 수록 책만 골랐습니다.</p></td></tr>';
+  h+='</tbody></table></div>';
+ });
+ $('weekTables').innerHTML=h;
+}
+function bl(arr){if(!arr.length)return '';return '<ul class="bkl">'+arr.map(function(b){return '<li><b>'+(DRU[b.t]?'<mark class="hl">「'+esc(b.t)+'」</mark>':'「'+esc(b.t)+'」')+'</b>'+(b.m?' <span class="opt">'+esc(b.m)+'</span>':'')+'<span class="tags">'+b.g.map(function(g){return '<i>#'+esc(g)+'</i>'}).join('')+(DRU[b.t]?'<i>#YES24 독서지도안</i>':'')+'</span>'+(DRU[b.t]?'<a class="ylink" href="'+esc(DRU[b.t])+'" target="_blank" rel="noopener">YES24 독서지도안 받기 ↗</a>':'')+(b.qs?'<ol class="qs">'+b.qs.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'<li class="open">질문 말고 새로 알게 된 것 하나</li></ol>':'')+'</li>'}).join('')+'</ul>'}
+function renderSS(){
+ var h='';
+ WEEKS.forEach(function(W,w){
+  var s=dateOf(W,W.from||0),e=dateOf(W,5);
+  h+='<article class="wk"><div class="wh"><h3>'+esc(W.name)+(w?' · 과학 '+esc(W.sci.t)+' / 사회 '+esc(W.so.t):'')+'</h3><span>'+md(s)+' ~ '+md(e)+'</span></div><div class="g">';
+  [['mon','월','독서·개념 질문',0],['wed','금','문제집',4],['fri','일','실습 (주말)',5]].forEach(function(x){
+   if(W.from&&x[3]<W.from)return;
+   var fri=x[0]==='fri'?' fri':'',hol=W.hol&&W.hol[x[3]]?'<small style="color:#b2472c">'+esc(W.hol[x[3]])+'</small>':'';
+   var dr=x[0]==='mon'&&DRW[w]?'<p class="drn"><b>월요일 사회·과학 독서록</b> · '+DRW[w][1]+' 「'+esc(DRW[w][0])+'」 개념 질문 + YES24 독서지도안 활동지</p>':'';
+   var sc=(W.sci[x[0]]?esc(W.sci[x[0]]):'')+(x[0]==='mon'?bl(W.sci.books)+dr:'');
+   var so=(W.so[x[0]]?esc(W.so[x[0]]):'')+(x[0]==='mon'?bl(W.so.books):'');
+   h+='<div class="d'+fri+'">'+x[1]+' '+md(dateOf(W,x[3]))+'<small>'+x[2]+'</small>'+hol+'</div><div class="sc'+fri+'"><span class="lb">과학</span><div>'+(sc||'–')+'</div></div><div class="so'+fri+'"><span class="lb">사회</span><div>'+(so||'–')+'</div></div>';
+  });
+  h+='</div></article>';
+ });
+ $('ssWeeks').innerHTML=h;
+}
+function renderRead(){
+ var h='';
+ KIDS.forEach(function(kid){
+  h+='<div class="kid"><div class="kh"><h2>'+kid.name+'</h2><span>'+(kid.k==='s'?'3학년 국어 준비':'2학년 국어 준비')+'</span></div><div class="rt"><table><thead><tr><th>주</th><th>책</th><th>읽으면서 할 것</th><th>수요일 독서록 질문</th></tr></thead><tbody>';
+  WEEKS.forEach(function(W){var b=kid.k==='s'?W.rs:W.rn;
+   h+='<tr><th>'+esc(W.name)+'</th><td><b>'+(b.u?'<mark class="hl">「'+esc(b.t)+'」</mark>':'「'+esc(b.t)+'」')+'</b>'+(b.part?' <span class="opt">'+esc(b.part)+'</span>':'')+(b.m?'<small>'+esc(b.m)+'</small>':'')+'<span class="tags">'+b.g.map(function(g){return '<i>#'+esc(g)+'</i>'}).join('')+'</span>'+(b.u?'<a class="ylink" href="'+esc(b.u)+'" target="_blank" rel="noopener">YES24 독서지도안 받기 ↗</a>':'')+'</td><td>'+esc(b.p)+'</td><td>'+esc(b.q)+'</td></tr>'});
+  h+='</tbody></table></div>';
+  h+=moreK(kid.k);
+  h+=kid.k==='s'?'<p class="rk">3학년 1학기 국어 수록 책 가운데 YES24 독서지도안이 있는 세 권을 주교재로 읽습니다. 매주 모르는 낱말 3개를 종이 국어사전에서 찾게 하세요.</p>':'<p class="rk">2학년 1학기 국어(가·나)·국어활동 수록 책 가운데 YES24 독서지도안이 있는 책입니다. 한 쪽씩 소리 내어 읽게 하면 2학년 읽기 준비가 됩니다.</p>';
+  h+='<p class="rk">독서지도안은 YES24 책 페이지의 「독서지도안」 버튼을 누르면 PDF로 받을 수 있습니다. 인쇄해 두고 독서록 대신 한 장씩 써도 됩니다.</p>';
+  h+='</div>';
+ });
+ $('readLists').innerHTML=h;
+}
+var qW=0,qS=0;
+var QK='vac-answers-v1',qa={};try{qa=JSON.parse(localStorage.getItem(QK)||'{}')||{}}catch(e){}
+function sheetsFor(W,subj){
+ if(subj===0)return [['수아','ko',W.rs],['나단','ko',W.rn]].filter(function(x){return x[2].qs});
+ var arr=subj===1?W.so.books:W.sci.books,lab=subj===1?['사회','so']:['과학','sc'];
+ return arr.filter(function(b){return b.qs}).map(function(b){return [lab[0],lab[1],b]});
+}
+function vocSheet(w){
+ var d=document.createElement('article');d.className='qsheet voc';
+ var words=VOC[w],W=WEEKS[w];
+ d.innerHTML='<div class="qh"><div><span class="sub sc">과학 어휘</span><b>'+(w===0?'3학년 1학기 과학 낱말 12개 미리 보기':'이번 주 과학 낱말 · '+esc(W.sci.t))+'</b></div><span>'+esc(W.name)+' · 수아 <span class="saved" aria-live="polite"></span></span></div>'+
+  '<p class="wbn">'+(w===0?'카드를 읽고 「뜻 가리기」를 눌러 낱말만 보고 뜻을 말해 보세요. 한자 두 글자의 훈을 합치면 낱말 뜻이 됩니다. 아래 O·X도 풀어 보세요.':'뜻을 가리고 말해 본 다음, 낱말을 넣어 내 문장을 하나씩 씁니다. 월요일 책 읽기 전에 하면 책이 더 잘 읽힙니다.')+'</p>';
+ var st=d.querySelector('.saved');
+ var hide=document.createElement('button');hide.type='button';hide.className='lk';hide.textContent='뜻 가리기';hide.setAttribute('aria-pressed','false');
+ hide.onclick=function(){var on=d.classList.toggle('hid');hide.textContent=on?'뜻 보이기':'뜻 가리기';hide.setAttribute('aria-pressed',on)};
+ d.appendChild(hide);
+ var g=document.createElement('div');g.className='vg';
+ words.forEach(function(k,i){var v=VD[k],c=document.createElement('div');c.className='vc';
+  c.innerHTML='<div class="vw"><b>'+esc(v.w)+'</b>'+(v.h?'<span class="hj">'+esc(v.h)+'</span>':'')+'<span class="vu">'+esc(v.u)+'</span></div>'+(v.k?'<div class="hk">'+esc(v.k)+'</div>':'')+'<div class="vm">'+esc(v.m)+'</div><div class="ve">예) '+esc(v.e)+'</div>';
+  if(w>0){var id='v-'+w+'-'+i,key='voc|'+w+'|'+k,l=document.createElement('label');l.htmlFor=id;l.textContent='「'+v.w+'」을 넣은 내 문장';
+   var ta=document.createElement('textarea');ta.id=id;ta.rows=2;ta.value=(qa[key]||{}).a||'';ta.placeholder='예문 말고 내 생활에서 만들어요';
+   ta.addEventListener('input',function(){qa[key]={a:ta.value};try{localStorage.setItem(QK,JSON.stringify(qa));st.textContent='저장됨'}catch(e){st.textContent='저장 안 됨'}});
+   c.append(l,ta)}
+  g.appendChild(c)});
+ d.appendChild(g);
+ var ox=OX[w];if(ox&&ox.length){var o=document.createElement('div');o.className='ox';o.innerHTML='<h4>O·X 퀴즈</h4>';
+  ox.forEach(function(x,i){var r=document.createElement('div');r.className='oxr';var t=document.createElement('span');t.textContent=(i+1)+'. '+x[0];var res=document.createElement('em');
+   ['O','X'].forEach(function(a){var b=document.createElement('button');b.type='button';b.textContent=a;b.onclick=function(){res.textContent=a===x[1]?'맞았어요!':'다시 생각해 봐요 (답: '+x[1]+')';res.className=a===x[1]?'ok':'no'};r.appendChild(b)});
+   r.prepend(t);r.appendChild(res);o.appendChild(r)});
+  d.appendChild(o)}
+ var src=document.createElement('p');src.className='vsrc';src.textContent='낱말 출처: 밤비쌤 3학년 과학 교과 어휘 활동지'+(w===4?', hi_science_ 3학년 1학기 과학 용어(잎몸·잎맥·잎자루)':'');d.appendChild(src);
+ return d;
+}
+function renderQ(){
+ if(qW===null)qW=0;
+ chips($('qChips'),WEEKS.map(function(W){return {l:W.name}}),qW,function(j){qW=j;renderQ()});
+ chips($('qSub'),[{l:'국어'},{l:'사회'},{l:'과학'}],qS,function(j){qS=j;renderQ()});
+ var box=$('qSheets');box.innerHTML='';
+ var W=WEEKS[qW],list=sheetsFor(W,qS);
+ if(qS===2)box.appendChild(vocSheet(qW));
+ if(!list.length){if(qS===1){var p=document.createElement('p');p.className='note';p.innerHTML='사회 책은 1주차부터 시작합니다. ';var bb=document.createElement('button');bb.type='button';bb.className='lk';bb.textContent='1주차 사회 질문지 보기 →';bb.onclick=function(){qW=1;renderQ()};p.appendChild(bb);box.appendChild(p)}return}
+ list.forEach(function(x,bi){
+  var b=x[2],d=document.createElement('article');d.className='qsheet';
+  var extra=b.m.indexOf('더 읽기')>=0?' · 더 읽기':'';
+  var who=qS===0?x[0]:'수아';
+  d.innerHTML='<div class="qh"><div><span class="sub '+x[1]+'">'+esc(qS===0?'국어 · '+x[0]:x[0])+'</span>'+(DRU[b.t]||b.u?'<mark class="hl"><b>「'+esc(bkT(b))+'」</b></mark>'+(b.u?'<a class="dla" href="'+esc(b.u)+'" target="_blank" rel="noopener">⬇ 독서지도안</a>':dlA(b.t)):'<b>「'+esc(bkT(b))+'」</b>')+'</div><span>'+esc(W.name)+extra+' · '+esc(who)+' <span class="saved" aria-live="polite"></span></span></div>';
+  var wb=WBT.indexOf(b.t)>=0,TY=['책에서 찾아 적기','내 말로 쓰기','그림으로 정리하기'];
+  if(wb){var nb=document.createElement('p');nb.className='wbn';nb.textContent='워크북 책입니다. 종이 워크북에 쓰거나 여기에 써도 됩니다. 그림은 워크북 그림 쪽에 그리고, 여기에는 그림 설명만 씁니다.';d.appendChild(nb)}
+  b.qs.concat(['질문 말고 새로 알게 된 것 하나']).forEach(function(q,qi){
+   var id='q-'+qW+'-'+qS+'-'+bi+'-'+qi,k=b.t+(b.part?'#'+b.part:'')+'|'+qi,v=qa[k]||{};
+   var w=document.createElement('div');w.className='qq'+(qi===3?' open':'');
+   var l=document.createElement('label');l.htmlFor=id;
+   if(wb&&qi<3){var ty=document.createElement('span');ty.className='ty t'+qi;ty.textContent=TY[qi];l.appendChild(ty)}
+   l.appendChild(document.createTextNode((qi<3?(qi+1)+'. ':'＋ ')+(qi===3&&qS===0?'이 책을 읽고 새로 알게 된 것이나 느낀 점 하나':q)));
+   var ta=document.createElement('textarea');ta.id=id;ta.value=v.a||'';ta.placeholder=wb&&qi===0?'책 문장을 그대로 옮겨 적어요':wb&&qi===2?'워크북에 그린 그림을 한두 문장으로 설명해요':'내 말로 써 보세요';
+   w.append(l,ta);var pg=null;
+   if(qi<3&&(!wb||qi===0)){var pr=document.createElement('div');pr.className='pgn';var pl=document.createElement('label');pl.htmlFor=id+'p';pl.textContent='찾은 쪽';pl.style.cssText='display:inline;font-weight:400;margin:0';
+    pg=document.createElement('input');pg.id=id+'p';pg.inputMode='numeric';pg.value=v.p||'';pr.append(pl,pg,document.createTextNode('쪽'));w.appendChild(pr)}
+   var st=d.querySelector('.saved');
+   function sv(){qa[k]={a:ta.value,p:pg?pg.value:''};try{localStorage.setItem(QK,JSON.stringify(qa));st.textContent='저장됨'}catch(e){st.textContent='저장 안 됨'}}
+   ta.addEventListener('input',sv);if(pg)pg.addEventListener('input',sv);
+   d.appendChild(w);
+  });
+  box.appendChild(d);
+ });
+}
+qW=curW;
+window.__plan={WEEKS:WEEKS,VD:VD,VOC:VOC,OX:OX,WBT:WBT,md:md,dateOf:dateOf};
+var TABS=[['v-day','오늘 할 일',renderDay],['v-week','주간 시간표',renderWeek],['v-ss','사회·과학 4주',renderSS],['v-q','개념 질문지',renderQ],['v-read','국어 독서',renderRead],['v-res','자료·안내',function(){}]];
+var tb=$('tabs');
+function tab(i){TABS.forEach(function(t,j){$(t[0]).classList.toggle('on',i===j);tb.children[j].setAttribute('aria-selected',i===j)});TABS[i][2]()}
+TABS.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=t[1];b.onclick=function(){tab(i)};tb.appendChild(b)});
+tab(0);
+
+if(location.search.indexOf('printmode')>=0){
+ var css='@page{size:A4 landscape;margin:9mm 10mm}body{background:#fff!important;color:#1d2a26;font-family:"Noto Sans CJK KR",sans-serif;font-size:9pt}.pp{page-break-after:always;height:190mm;display:flex;flex-direction:column}.pp:last-child{page-break-after:auto}.pp h1{font-size:15pt;margin:0 0 1mm}.pp .sb{color:#56655f;font-size:8.5pt;margin-bottom:2mm}.pp table{border-collapse:collapse;width:100%;table-layout:fixed}.pp th,.pp td{border:1px solid #b9c6bf;padding:1.4mm 1.8mm;vertical-align:top;text-align:left}.pp thead th{background:#e3efe9;text-align:center}.pp .who{background:#4a2e14;color:#fff;text-align:center;vertical-align:middle;font-size:12pt;width:16mm}.pp ul{list-style:none;margin:0;padding:0}.pp li{display:flex;gap:1.5mm;margin:.7mm 0;line-height:1.3}.pp li:before{content:"";flex:none;width:3.2mm;height:3.2mm;border:1.2px solid #1d2a26;border-radius:.6mm;margin-top:.3mm}.pp li small{display:block;color:#56655f;font-size:7.3pt}.pp li.ss{color:#2d5f8a}.pp li.bk{color:#7a5a00}.pp .hol{color:#b2472c;font-size:7.5pt;font-weight:700}.pp .ft{margin-top:2mm;display:grid;grid-template-columns:1fr 1fr;gap:2mm;font-size:8.3pt}.pp .ft div{border:1px solid #d5ddd8;border-radius:1.5mm;padding:1.5mm 2.5mm;background:#fafbf9}';
+ var h='<style>'+css+'</style>';
+ WEEKS.forEach(function(W,w){
+  var from=W.from||0,s0=dateOf(W,from),e0=dateOf(W,5);
+  h+='<div class="pp"><h1>'+esc(W.name)+' 일정표 · '+md(s0)+' ~ '+md(e0)+'</h1><div class="sb">'+(W.sci.t!=='준비'?'수아 사회·과학: 과학 '+esc(W.sci.t)+' / 사회 '+esc(W.so.t):'준비 주간: 책 빌리기, 문제집 준비, 일요일에 강낭콩 심기')+' · 끝낸 칸에 표시하세요</div><table><thead><tr><th style="width:16mm"></th>';
+  for(var i=from;i<6;i++){var d=dateOf(W,i);h+='<th>'+md(d)+' '+DN[i]+(W.hol&&W.hol[i]?'<div class="hol">'+esc(W.hol[i].split(':')[0])+'</div>':'')+'</th>'}
+  h+='</tr></thead><tbody>';
+  KIDS.forEach(function(kid){
+   h+='<tr><td class="who">'+kid.name+'</td>';
+   for(var i=from;i<6;i++){h+='<td><ul>'+itemsFor(kid.k,w,i).map(function(it){return '<li class="'+(it.cls||'')+'"><span>'+esc(it.n)+(it.sub?'<small>'+esc(it.sub)+'</small>':'')+'</span></li>'}).join('')+'</ul></td>'}
+   h+='</tr>';
+  });
+  h+='</tbody></table><div class="ft"><div><b>이번 주 국어 책</b> · 수아 「'+esc(bkT(W.rs))+'」 · 나단 「'+esc(bkT(W.rn))+'」 → 수요일 독서록</div><div><b>목표</b> · 수아 한자 6급(시험 2/13) · 종이접기 급수 · 나단 구구단 · 오후 1~3시 음악학원</div></div></div>';
+ });
+ document.body.innerHTML=h;
+}
+(function(){
+ var FILES=[['workbook.pdf','수아 사회 과학 워크북.pdf','사회·과학 워크북','수아 · 책 8권, A4 18쪽'],['worksheets.pdf','방학 국어 질문지.pdf','국어·과학 어휘 질문지','수아·나단 국어, 수아 과학 어휘 · A4 14쪽'],['schedule-print.pdf','방학 일정표 인쇄본.pdf','주차별 일정표 인쇄본','주마다 한 쪽, 두 아이 체크 칸'],['news.pdf','어린이 신문 구독 안내.pdf','어린이 신문 구독 안내','신문 7곳 비교, A4 4쪽'],['index.html','방학 일정표.html','이 일정표 HTML','브라우저로 여는 파일']];
+ var list=$('dlList');if(!list)return;
+ FILES.forEach(function(f){var r=document.createElement('div');r.className='row';var t=document.createElement('div');var b=document.createElement('b');b.textContent=f[2];var sm=document.createElement('small');sm.textContent=f[3];t.append(b,sm);var btn=document.createElement('button');btn.type='button';btn.textContent='내려받기';btn.disabled=true;btn.dataset.f=f[0];r.append(t,btn);list.appendChild(r)});
+ function err(e){var c=e&&e.code;return c==='declined'?'내려받기를 취소했습니다.':c==='rate_limited'?'잠시 뒤 다시 눌러 주세요.':c==='host_unavailable'?'이 앱에서는 저장할 수 없습니다. 브라우저나 컴퓨터에서 열어 주세요.':'지금은 내려받을 수 없습니다.'}
+ function save(d,f,msg){msg.textContent='';fetch(f[0]).then(function(r){if(!r.ok)throw 0;return f[0].slice(-4)==='html'?r.text():r.blob()}).then(function(x){return d.save({filename:f[1],data:x})}).then(function(){msg.textContent='「'+f[1]+'」을 내려받았습니다.'}).catch(function(e){msg.textContent=err(e)})}
+ if(!(window.claude&&claude.use))return;
+ claude.use('downloads').then(function(d){
+  if(!d)return;
+  list.querySelectorAll('button').forEach(function(btn){btn.disabled=false;var f=FILES.filter(function(x){return x[0]===btn.dataset.f})[0];btn.onclick=function(){save(d,f,$('dlResMsg'))}});
+  var hb=$('dlHtml');hb.hidden=false;hb.onclick=function(){save(d,FILES[4],$('dlHtmlMsg'))};
+  var w=$('dlWb');w.hidden=false;w.onclick=function(){save(d,FILES[0],$('dlMsg'))};
+  var p=$('dlPdf');p.hidden=false;p.onclick=function(){save(d,FILES[1],$('dlMsg'))};
+ });
+})();
+})();
+</script>
+</body>
+</html>

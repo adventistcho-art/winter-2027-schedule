@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>2027 겨울방학 폴더 분석</title>
+<style>
+body{font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;max-width:960px;margin:32px auto;padding:0 20px;color:#1f2328;line-height:1.6}
+h1{font-size:26px;margin-bottom:4px}.sub{color:#666;margin-top:0}
+h2{font-size:19px;border-bottom:2px solid #eee;padding-bottom:6px;margin-top:36px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi div{background:#f6f8fa;border-radius:10px;padding:14px}
+.kpi b{display:block;font-size:24px}.kpi span{color:#666;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #ddd;padding:7px 9px;text-align:left;vertical-align:top}th{background:#f6f8fa}
+tr.now td{background:#fff8d6}
+.warn{background:#fff4f0;border-left:4px solid #e5533d;padding:10px 14px;margin:8px 0;border-radius:4px}
+.ok{background:#eef8f0;border-left:4px solid #2e9e55;padding:10px 14px;margin:8px 0;border-radius:4px}
+code{background:#f0f0f0;padding:1px 5px;border-radius:4px}
+a{color:#0969da}
+</style></head><body>
+<h1>2027 겨울방학 폴더 분석</h1>
+<p class="sub">수아(3학년 준비)·나단(2학년 준비) · 방학 2026.12.16 ~ 2027.1.17 · 분석일 2026.12.19</p>
+
+<div class="kpi">
+<div><b>5주</b><span>준비 주간 + 4주차</span></div>
+<div><b>D-29</b><span>방학 종료(1/17)까지</span></div>
+<div><b>19개</b><span>파일 (HTML 9 · PDF 8 · PY 2)</span></div>
+<div><b>2/13</b><span>한자 시험 제114회</span></div>
+</div>
+
+<h2>결론</h2>
+<div class="ok">일정표·질문지·워크북·인쇄본까지 <b>바로 쓸 수 있는 상태</b>입니다. 지금은 <b>준비 주간</b>이고, 12/21(월)부터 1주차가 시작됩니다.</div>
+<div class="warn">다만 자료 사이에 <b>불일치 3건</b>이 있어 1주차 시작 전에 정리하는 것을 추천합니다(아래 「점검 필요」).</div>
+
+<h2>폴더 구성</h2>
+<table>
+<tr><th>폴더</th><th>파일</th><th>용도</th></tr>
+<tr><td>방학 일정표/</td><td><a href="방학 일정표/index.html">index.html</a> + PDF 4개</td><td>일정표 본체(체크·답 쓰기 저장). 데이터 <code>BASE·SSL·WEEKS·QS</code>만 고치면 화면 변경</td></tr>
+<tr><td>인쇄용 PDF/</td><td>일정표 인쇄본, 국어 질문지, 수아 사회·과학 워크북, 어린이 신문 안내</td><td>출력해서 냉장고·책상용</td></tr>
+<tr><td>다른 화면/</td><td><a href="다른 화면/우리집 연산 연습장.html">연산 연습장</a>, <a href="다른 화면/3학년 사회과학 혼자 공부법.html">사회·과학 공부법</a>, <a href="다른 화면/겨울방학 2·3학년 준비 안내서.html">2·3학년 준비 안내서</a></td><td>보조 화면 (연산 기록 저장은 온라인판만)</td></tr>
+<tr><td>만들기 코드/</td><td>PDF 생성 py 2개, HTML 템플릿 3개</td><td>내용 수정 후 PDF 재생성(playwright 필요)</td></tr>
+</table>
+
+<h2>주차별 계획</h2>
+<table>
+<tr><th>주차</th><th>시작</th><th>과학 (수아)</th><th>사회 (수아)</th><th>국어 책 · 수아</th><th>국어 책 · 나단</th><th>비고</th></tr>
+<tr class="now"><td>준비 주간 ◀ 지금</td><td>12/16</td><td>어휘 카드·O·X, 강낭콩 심기</td><td>1주차 책 빌려 오기</td><td>깊은 밤 필통 안에서 (앞 절반)</td><td>내 마음 ㅅㅅㅎ</td><td></td></tr>
+<tr><td>1주차</td><td>12/21</td><td>과학자처럼 관찰하기</td><td>우리 동네 여러 장소</td><td>깊은 밤 필통 안에서 (끝까지)</td><td>세상에 둘도 없는 반짝이 신발</td><td>성탄절(금) → 문제집 목요일</td></tr>
+<tr><td>2주차</td><td>12/28</td><td>힘과 도구</td><td>지도와 방위</td><td>해바라기가 된 우산</td><td>용기를 내, 비닐장갑!</td><td>신정(금) → 문제집 목요일</td></tr>
+<tr><td>3주차</td><td>1/4</td><td>동물의 생활</td><td>옛날과 오늘날</td><td>해바라기가 된 우산</td><td>아빠를 구하라!</td><td></td></tr>
+<tr><td>4주차</td><td>1/11</td><td>식물과 한살이</td><td>전체 복습</td><td>까먹어도 될까요</td><td>아홉 살 마음 사전</td><td>방학 마지막 주</td></tr>
+</table>
+
+<h2>요일별 고정 루틴</h2>
+<table>
+<tr><th></th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>일</th></tr>
+<tr><td><b>수아</b></td><td>사회·과학 독서록, 디딤돌, 리딩, 연산</td><td>독서록, 문해력 기본, 디딤돌, 리스닝, 연산, 한문</td><td>독서록, 디딤돌, 리딩, 연산, 한문</td><td>독서록, 문해력 어휘, 디딤돌, 그래머, 연산, 한문</td><td>독서록, 신문 스크랩, 디딤돌, 리딩, 연산, 한문, 리스닝 <b>(7개)</b></td><td>사회·과학 실습</td></tr>
+<tr><td><b>나단</b></td><td>독서록, 디딤돌, 리딩, 구구단·연산, 한문</td><td>독서록, 문해력 기본, 디딤돌, 리스닝, 구구단·연산, 한문</td><td>독서록, 디딤돌, 리딩, 구구단·연산, 한문</td><td>독서록, 문해력 어휘, 디딤돌, 리스닝, 구구단·연산, 한문</td><td>독서록, 신문 스크랩, 디딤돌, 리딩, 구구단·연산, 한문</td><td>세줄쓰기</td></tr>
+</table>
+<p>공통: 평일 오후 1~3시 음악학원. 목표 — 수아 한자 6급, 나단 구구단·종이접기 급수.</p>
+
+<h2>점검 필요</h2>
+<div class="warn"><b>① 사회·과학 요일 체계가 두 문서에서 다름</b><br>일정표: 월 독서·개념 질문 / 금 문제집 / 일 실습.<br>「혼자 공부법」: 월 책 / 화 다른 책 / 수·목 문제집 / 금 미션, 매일 10:30·11:20 각 20분.<br>→ 추천: <b>일정표 기준으로 통일</b>하고 공부법 화면은 「공부 요령」 참고용으로만 사용.</div>
+<div class="warn"><b>② 「준비 안내서」는 방학 8주 기준</b>인데 실제 방학은 약 4.5주(12/16~1/17)입니다. 안내서의 8주 계획은 그대로 따르지 말고 우선순위(꼭/권장/가볍게)만 참고.</div>
+<div class="warn"><b>③ 수아 금요일 7과목</b>으로 하루 부담이 가장 큼 + 음악학원까지. 리스닝을 화요일로 몰거나 일요일로 옮기는 것 검토.</div>
+<div class="ok"><b>참고</b> — 한자 시험(2/13)은 방학 종료 후 약 4주 뒤입니다. 방학 이후 한문 루틴을 이어갈 계획이 아직 일정표에 없습니다.</div>
+
+<h2>바로 할 일</h2>
+<ol>
+<li>이번 주말(12/19~20): 1주차 책 도서관 대출 — 「어슬렁어슬렁 동네 관찰기」, 「여름이의 개울 관찰 일기」, 「세상에 둘도 없는 반짝이 신발」</li>
+<li>강낭콩 심기·첫 관찰 일기 (준비 주간 과학 실습)</li>
+<li>인쇄용 PDF 4개 출력 (일정표, 국어 질문지, 워크북, 신문 안내)</li>
+<li>위 불일치 ①~③ 결정</li>
+</ol>
+</body></html>

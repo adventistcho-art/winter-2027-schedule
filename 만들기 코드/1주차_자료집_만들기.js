@@ -62,9 +62,9 @@ h += `<h2 class="pb">② 빌릴 책과 위치</h2><p>도서관: <b>남양주 진
 <table><thead><tr><th></th><th>책</th><th>구분</th><th>진접푸른숲 청구기호</th><th>YES24 독서지도안</th></tr></thead><tbody>`;
 for (const [who, b, kind] of books) {
   const yes = b.u || DRU[b.t];
-  h += `<tr><td><span class="ck"></span>${E(who)}</td><td><b>「${E(b.t)}」</b>${b.m && b.m !== '더 읽기' ? `<br><small>${E(b.m)}</small>` : ''}</td><td>${kind}</td><td class="lib">${E(LIB[b.t] || (kind.includes('집에 있는') ? '— (빌리지 않음)' : '조회 필요'))}</td><td>${yes ? (['깊은 밤 필통 안에서','어슬렁어슬렁 동네 관찰기','세상에 둘도 없는 반짝이 신발'].includes(b.t) ? `<a href="${E(yes)}">있음 (뒤에 수록)</a>` : `<a href="${E(yes)}">있음 (링크)</a>`) : '없음'}</td></tr>`;
+  h += `<tr><td><span class="ck"></span>${E(who)}</td><td><b>「${E(b.t)}」</b>${b.m && b.m !== '더 읽기' ? `<br><small>${E(b.m)}</small>` : ''}</td><td>${kind}</td><td class="lib">${E(LIB[b.t] || (kind.includes('집에 있는') ? '— (빌리지 않음)' : '조회 필요'))}</td><td>${yes ? (['깊은 밤 필통 안에서','어슬렁어슬렁 동네 관찰기','세상에 둘도 없는 반짝이 신발','디스코 팡팡 소시지','독도 바닷속으로 와 볼래?','아니, 방귀 뽕나무','겁보 만보','치과 의사 드소토 선생님'].includes(b.t) ? `<a href="${E(yes)}">있음 (뒤에 수록)</a>` : `<a href="${E(yes)}">있음 (링크)</a>`) : '없음'}</td></tr>`;
 }
-h += `</tbody></table><p><small>「깊은 밤 필통 안에서」는 2~4권이 함께 꽂혀 있으니 1권(2021)인지 확인하세요. 「반짝이 신발」은 유아자료실에 있습니다.</small></p>`;
+h += `</tbody></table><p><small>「깊은 밤 필통 안에서」는 2~4권이 함께 꽂혀 있으니 1권(2021)인지 확인하세요. 「반짝이 신발」과 「치과 의사 드소토 선생님」은 유아자료실에 있습니다.</small></p>`;
 
 // ③ 이번 주 활동
 h += `<h2>③ 이번 주 사회·과학 활동 (수아)</h2><table><thead><tr><th></th><th>과학 · ${E(W.sci.t)}</th><th>사회 · ${E(W.so.t)}</th></tr></thead><tbody>

@@ -27,8 +27,8 @@ h1{font-size:20pt;margin:0 0 2mm}h2{font-size:14pt;border-bottom:2px solid #1d2a
 thead th{background:#e6eef6}.ss{background:#e3efff}.ck{display:inline-block;width:3.2mm;height:3.2mm;border:1px solid #555;margin-right:1.5mm;vertical-align:-.5mm}
 small{color:#56655f}.hol{color:#c0392b;font-weight:700}.box{border:1.5px solid #1d2a26;border-radius:3mm;padding:4mm 5mm;margin-bottom:4mm;page-break-inside:avoid}
 .ln{border-bottom:1px solid #9aa;height:8mm}.tag{display:inline-block;background:#1d2a26;color:#fff;border-radius:2mm;padding:0 2mm;font-size:9pt;margin-right:2mm}
-.tt{font-size:8.8pt;line-height:1.35}.tt td{padding:1.1mm 1.8mm}.tt td div{margin:.6mm 0}
-.lib{color:#1f6f3b;font-weight:700}a{color:#2d5f8a}.kpi{display:flex;gap:4mm}.kpi div{flex:1;background:#f3f5f4;border-radius:2mm;padding:3mm}
+.tt{font-size:8.4pt;line-height:1.3}.tt td{padding:1.1mm 1.8mm}.tt td div{margin:.6mm 0}
+.lib{color:#1f6f3b;font-weight:700}a{color:#2d5f8a}.kpi{display:flex;gap:3mm;font-size:9pt}.kpi div{flex:1;background:#f3f5f4;border-radius:2mm;padding:1.5mm 2.5mm}
 </style></head><body>`;
 const s = md(dateOf(W, W.from || 0)), e = md(dateOf(W, 5));
 h += `<h1>${E(W.name)} 자료집 <small>(${s} ~ ${e})</small></h1>
@@ -52,11 +52,17 @@ const books = [
   ...W.sci.books.map((b, j) => ['과학 · 수아', b, j ? '더 읽기' : '주교재']),
   ...W.so.books.map((b, j) => ['사회 · 수아', b, j ? '더 읽기' : '주교재']),
   ['국어 · 수아', W.rs, '독서록'], ['국어 · 나단', W.rn, '독서록']];
+// 요일별 독서록 책(1책 1독서록)
+const DN2 = DN;
+if (W.dly) for (const [k, who] of [['s', '국어 · 수아'], ['n', '국어 · 나단']]) for (const i in W.dly[k]) {
+  const y = W.dly[k][i]; if (y.main) continue;
+  books.push([who, { t: y.t, u: y.u, m: '' }, `${DN2[i]} 독서록 · ${y.w === '집' ? '집에 있는 책' : '빌림'}`]);
+}
 h += `<h2 class="pb">② 빌릴 책과 위치</h2><p>도서관: <b>남양주 진접푸른숲도서관</b>. 대출 가능 여부는 2026.12.20 조회 기준이니 가기 전에 <a href="https://lib.nyj.go.kr">남양주시 도서관 누리집</a>에서 한 번 더 확인하세요.</p>
 <table><thead><tr><th></th><th>책</th><th>구분</th><th>진접푸른숲 청구기호</th><th>YES24 독서지도안</th></tr></thead><tbody>`;
 for (const [who, b, kind] of books) {
   const yes = b.u || DRU[b.t];
-  h += `<tr><td><span class="ck"></span>${E(who)}</td><td><b>「${E(b.t)}」</b>${b.m && b.m !== '더 읽기' ? `<br><small>${E(b.m)}</small>` : ''}</td><td>${kind}</td><td class="lib">${E(LIB[b.t] || '조회 필요')}</td><td>${yes ? `<a href="${E(yes)}">있음 (뒤에 수록)</a>` : '없음'}</td></tr>`;
+  h += `<tr><td><span class="ck"></span>${E(who)}</td><td><b>「${E(b.t)}」</b>${b.m && b.m !== '더 읽기' ? `<br><small>${E(b.m)}</small>` : ''}</td><td>${kind}</td><td class="lib">${E(LIB[b.t] || (kind.includes('집에 있는') ? '— (빌리지 않음)' : '조회 필요'))}</td><td>${yes ? (['깊은 밤 필통 안에서','어슬렁어슬렁 동네 관찰기','세상에 둘도 없는 반짝이 신발'].includes(b.t) ? `<a href="${E(yes)}">있음 (뒤에 수록)</a>` : `<a href="${E(yes)}">있음 (링크)</a>`) : '없음'}</td></tr>`;
 }
 h += `</tbody></table><p><small>「깊은 밤 필통 안에서」는 2~4권이 함께 꽂혀 있으니 1권(2021)인지 확인하세요. 「반짝이 신발」은 유아자료실에 있습니다.</small></p>`;
 

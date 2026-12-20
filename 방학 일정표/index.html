@@ -510,7 +510,7 @@ if(location.search.indexOf('printmode')>=0){
  document.body.innerHTML=h;
 }
 (function(){
- var FILES=[['week1-pack.pdf','1주차 자료집 (12.21~12.27).pdf','★ 1주차 자료집','상세 시간표 · 빌릴 책과 진접푸른숲 위치 · 질문지 · YES24 독서지도안 3종 · A4 72쪽'],['workbook.pdf','수아 사회 과학 워크북.pdf','사회·과학 워크북','수아 · 책 8권, A4 18쪽'],['worksheets.pdf','방학 국어 질문지.pdf','국어·과학 어휘 질문지','수아·나단 국어, 수아 과학 어휘 · A4 14쪽'],['schedule-print.pdf','방학 일정표 인쇄본.pdf','주차별 일정표 인쇄본','주마다 한 쪽, 두 아이 체크 칸'],['news.pdf','어린이 신문 구독 안내.pdf','어린이 신문 구독 안내','신문 7곳 비교, A4 4쪽'],['index.html','방학 일정표.html','이 일정표 HTML','브라우저로 여는 파일']];
+ var FILES=[['week1-pack.pdf','1주차 자료집 (12.21~12.27).pdf','★ 1주차 자료집','상세 시간표 · 빌릴 책과 진접푸른숲 위치 · 질문지 · YES24 독서지도안 3종 · A4 72쪽, 시간표는 아이별 1쪽'],['workbook.pdf','수아 사회 과학 워크북.pdf','사회·과학 워크북','수아 · 책 8권, A4 18쪽'],['worksheets.pdf','방학 국어 질문지.pdf','국어·과학 어휘 질문지','수아·나단 국어, 수아 과학 어휘 · A4 14쪽'],['schedule-print.pdf','방학 일정표 인쇄본.pdf','주차별 일정표 인쇄본','주마다 한 쪽, 두 아이 체크 칸'],['news.pdf','어린이 신문 구독 안내.pdf','어린이 신문 구독 안내','신문 7곳 비교, A4 4쪽'],['index.html','방학 일정표.html','이 일정표 HTML','브라우저로 여는 파일']];
  var list=$('dlList');if(!list)return;
  FILES.forEach(function(f){var r=document.createElement('div');r.className='row';var t=document.createElement('div');var b=document.createElement('b');b.textContent=f[2];var sm=document.createElement('small');sm.textContent=f[3];t.append(b,sm);var btn=document.createElement('button');btn.type='button';btn.textContent='내려받기';btn.disabled=true;btn.dataset.f=f[0];r.append(t,btn);list.appendChild(r)});
  function err(e){var c=e&&e.code;return c==='declined'?'내려받기를 취소했습니다.':c==='rate_limited'?'잠시 뒤 다시 눌러 주세요.':c==='host_unavailable'?'이 앱에서는 저장할 수 없습니다. 브라우저나 컴퓨터에서 열어 주세요.':'지금은 내려받을 수 없습니다.'}

@@ -27,24 +27,25 @@ h1{font-size:20pt;margin:0 0 2mm}h2{font-size:14pt;border-bottom:2px solid #1d2a
 thead th{background:#e6eef6}.ss{background:#e3efff}.ck{display:inline-block;width:3.2mm;height:3.2mm;border:1px solid #555;margin-right:1.5mm;vertical-align:-.5mm}
 small{color:#56655f}.hol{color:#c0392b;font-weight:700}.box{border:1.5px solid #1d2a26;border-radius:3mm;padding:4mm 5mm;margin-bottom:4mm;page-break-inside:avoid}
 .ln{border-bottom:1px solid #9aa;height:8mm}.tag{display:inline-block;background:#1d2a26;color:#fff;border-radius:2mm;padding:0 2mm;font-size:9pt;margin-right:2mm}
+.tt{font-size:8.8pt;line-height:1.35}.tt td{padding:1.1mm 1.8mm}.tt td div{margin:.6mm 0}
 .lib{color:#1f6f3b;font-weight:700}a{color:#2d5f8a}.kpi{display:flex;gap:4mm}.kpi div{flex:1;background:#f3f5f4;border-radius:2mm;padding:3mm}
 </style></head><body>`;
 const s = md(dateOf(W, W.from || 0)), e = md(dateOf(W, 5));
 h += `<h1>${E(W.name)} 자료집 <small>(${s} ~ ${e})</small></h1>
-<div class="kpi"><div><b>과학</b><br>${E(W.sci.t)}</div><div><b>사회</b><br>${E(W.so.t)}</div><div><b>국어 · 수아</b><br>「${E(W.rs.t)}」${W.rs.part ? ' ' + E(W.rs.part) : ''}</div><div><b>국어 · 나단</b><br>「${E(W.rn.t)}」</div></div>
-<p>순서: ① 상세 주간 시간표 → ② 빌릴 책과 위치 → ③ 이번 주 활동 → ④ 질문지·어휘 → ⑤ 뒤쪽에 YES24 독서지도안 원본을 붙였습니다.</p>`;
+<div class="kpi"><div><b>과학</b><br>${E(W.sci.t)}</div><div><b>사회</b><br>${E(W.so.t)}</div><div><b>국어 · 수아</b><br>「${E(W.rs.t)}」${W.rs.part ? ' ' + E(W.rs.part) : ''}</div><div><b>국어 · 나단</b><br>「${E(W.rn.t)}」</div></div>`;
 
 // ① 상세 주간 시간표
 h += `<h2>① 상세 주간 시간표</h2><p>공통: 평일 오후 1~3시 음악학원. 파란 칸은 수아의 사회·과학입니다.</p>`;
-for (const kid of KIDS) {
-  h += `<h3>${E(kid.name)} <small>${E(kid.sub)}</small></h3><table><thead><tr><th style="width:13%">날짜</th><th>할 일</th></tr></thead><tbody>`;
+KIDS.forEach((kid, ki) => {
+  if (ki) h += `<h2 class="pb">① 상세 주간 시간표 <small>(${s} ~ ${e})</small></h2>`;
+  h += `<h3>${E(kid.name)} <small>${E(kid.sub)}</small></h3><table class="tt"><thead><tr><th style="width:13%">날짜</th><th>할 일</th></tr></thead><tbody>`;
   for (const i of days) {
     const its = itemsFor(kid.k, W_IDX, i), hol = W.hol && W.hol[i];
     h += `<tr><td><b>${md(dateOf(W, i))} (${DN[i]})</b>${hol ? `<br><span class="hol">${E(hol)}</span>` : ''}</td><td>` +
       its.map(it => `<div${it.cls ? ' class="ss"' : ''}><span class="ck"></span><b>${E(it.n)}</b>${it.sub ? ` <small>— ${E(it.sub)}</small>` : ''}</div>`).join('') + `</td></tr>`;
   }
   h += `</tbody></table>`;
-}
+});
 
 // ② 빌릴 책
 const books = [
